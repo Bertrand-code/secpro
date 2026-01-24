@@ -97,9 +97,9 @@ secpro-security-scan:
                 script {
                     sh '''
                         curl -X POST https://api.secpro.com/scan \\
-                          -H "Authorization: Bearer ${SECPRO_API_KEY}" \\
+                          -H "Authorization: Bearer \${SECPRO_API_KEY}" \\
                           -H "Content-Type: application/json" \\
-                          -d "{\\"repository\\":\\"${GIT_URL}\\",\\"branch\\":\\"${GIT_BRANCH}\\",\\"scan_type\\":\\"full\\"}" \\
+                          -d "{\\"repository\\":\\"\${GIT_URL}\\",\\"branch\\":\\"\${GIT_BRANCH}\\",\\"scan_type\\":\\"full\\"}" \\
                           -o secpro-results.json
                     '''
                 }
@@ -121,8 +121,8 @@ secpro-security-scan:
     post {
         failure {
             mail to: 'security@company.com',
-                 subject: "Security Scan Failed: ${env.JOB_NAME} - ${env.BUILD_NUMBER}",
-                 body: "Check console output at ${env.BUILD_URL}"
+                 subject: "Security Scan Failed: \${env.JOB_NAME} - \${env.BUILD_NUMBER}",
+                 body: "Check console output at \${env.BUILD_URL}"
         }
     }
 }`;
