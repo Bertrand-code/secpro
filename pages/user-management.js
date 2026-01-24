@@ -71,7 +71,7 @@ export default function UserManagement() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-gray-900 py-12">
+    <div className="page-shell">
       <div className="container mx-auto px-6">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-white flex items-center gap-3">

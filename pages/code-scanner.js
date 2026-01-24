@@ -621,7 +621,7 @@ For EACH finding provide:
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 py-12">
+    <div className="page-shell">
       <div className="container mx-auto px-6">
         <div className="mb-8">
           <div className="flex items-center justify-between">

@@ -34,7 +34,7 @@ export default function DefensiveDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 py-12">
+    <div className="page-shell">
       <div className="container mx-auto px-6">
         <div className="flex justify-between items-center mb-8">
           <div>

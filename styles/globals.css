@@ -86,3 +86,15 @@ p {
   box-shadow: 0 20px 60px -30px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(12px);
 }
+
+.page-shell {
+  min-height: 100vh;
+  padding: 3.5rem 0;
+  background: transparent;
+}
+
+@media (min-width: 768px) {
+  .page-shell {
+    padding: 4.5rem 0;
+  }
+}

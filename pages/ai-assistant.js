@@ -78,7 +78,7 @@ User question: ${input}`,
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 py-12">
+    <div className="page-shell">
       <div className="container mx-auto px-6 max-w-5xl">
         <div className="mb-8 text-center">
           <div className="flex justify-center mb-4">
