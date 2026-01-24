@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Phone, Mail } from 'lucide-react';
+import { createPageUrl } from '../utils';
 import Logo from './Logo';
 
 export default function Footer() {
@@ -8,7 +9,7 @@ export default function Footer() {
       <div className="container mx-auto px-6 py-12">
         <div className="grid md:grid-cols-3 gap-8">
           <div>
-            <a href="#" className="flex items-center gap-2 mb-4">
+            <a href={createPageUrl('Home')} className="flex items-center gap-2 mb-4">
               <Logo className="h-8 w-auto" />
               <span className="text-lg font-bold text-white">SecPro</span>
             </a>

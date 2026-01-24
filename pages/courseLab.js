@@ -139,8 +139,7 @@ async function saveUser(username, password) {
 
   const checkSolution = () => {
     const normalized = userCode.replace(/\s+/g, ' ').trim();
-    const solutionNormalized = step.solution?.replace(/\s+/g, ' ').trim();
-    
+
     if (normalized.includes('?') && !normalized.includes("' +") && !normalized.includes('+ "')) {
       setTestResult({ success: true, message: 'Excellent! Your code is secure.' });
       if (currentStep === course.steps.length - 1) {

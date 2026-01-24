@@ -40,7 +40,7 @@ export default function Header() {
   const handleNavClick = (href) => {
     // If not on home page, navigate to home first
     if (window.location.pathname !== '/') {
-      window.location.href = '/' + href;
+      window.location.href = `${createPageUrl('Home')}${href}`;
     }
   };
 
@@ -81,7 +81,7 @@ export default function Header() {
                 onClick={(e) => {
                   if (window.location.pathname !== '/') {
                     e.preventDefault();
-                    window.location.href = '/#trial';
+                    window.location.href = `${createPageUrl('Home')}#trial`;
                   }
                 }}
                 className="bg-red-600 text-white px-5 py-2 rounded-md text-sm font-semibold hover:bg-red-700 transition-colors duration-300"
@@ -118,7 +118,7 @@ export default function Header() {
                 onClick={(e) => {
                   if (window.location.pathname !== '/') {
                     e.preventDefault();
-                    window.location.href = '/#trial';
+                    window.location.href = `${createPageUrl('Home')}#trial`;
                   }
                 }}
                 className="bg-red-600 text-white w-full text-center px-5 py-3 rounded-md text-sm font-semibold hover:bg-red-700 transition-colors duration-300"
