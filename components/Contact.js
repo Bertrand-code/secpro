@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Loader2, Send, CheckCircle } from 'lucide-react';
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -33,11 +33,11 @@ export default function Contact() {
     e.preventDefault();
     setStatus('loading');
     setError('');
-    
+
     if (!formData.service) {
-        setStatus('error');
-        setError('Please select a service of interest.');
-        return;
+      setStatus('error');
+      setError('Please select a service of interest.');
+      return;
     }
 
     try {
@@ -82,12 +82,12 @@ export default function Contact() {
             className="bg-gray-800/50 p-8 rounded-lg border border-gray-700/50"
           >
             {status === 'success' ? (
-                <Alert variant="default" className="bg-green-500/10 border-green-500/30 text-green-300">
-                    <CheckCircle className="h-5 w-5 text-green-400" />
-                    <AlertDescription className="ml-2">
-                        Thank you for your inquiry! Our team will be in touch shortly.
-                    </AlertDescription>
-                </Alert>
+              <Alert variant="default" className="bg-green-500/10 border-green-500/30 text-green-300">
+                <CheckCircle className="h-5 w-5 text-green-400" />
+                <AlertDescription className="ml-2">
+                  Thank you for your inquiry! Our team will be in touch shortly.
+                </AlertDescription>
+              </Alert>
             ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
@@ -117,18 +117,24 @@ export default function Contact() {
               <div>
                 <Textarea name="message" placeholder="How can we help you?" value={formData.message} onChange={handleChange} className="bg-gray-900 border-gray-700 text-white focus:border-red-500 h-32" />
               </div>
-               {status === 'error' && (
-                    <Alert variant="destructive" className="bg-red-500/10 border-red-500/30 text-red-300">
-                        <AlertDescription>{error}</AlertDescription>
-                    </Alert>
-                )}
+              {status === 'error' && (
+                <Alert variant="destructive" className="bg-red-500/10 border-red-500/30 text-red-300">
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
+              )}
               <div>
                 <Button type="submit" disabled={status === 'loading'} className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 text-base">
-                  {status === 'loading' ? <Loader2 className="animate-spin" /> : <><Send className="mr-2 h-5 w-5" /> Submit Inquiry</>}
+                  {status === 'loading' ? (
+                    <Loader2 className="animate-spin" />
+                  ) : (
+                    <>
+                      <Send className="mr-2 h-5 w-5" /> Submit Inquiry
+                    </>
+                  )}
                 </Button>
               </div>
             </form>
-             )}
+            )}
           </motion.div>
         </div>
       </div>

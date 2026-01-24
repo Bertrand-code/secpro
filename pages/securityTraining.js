@@ -1,20 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { GraduationCap, Award, CheckCircle, Lock, Play, BookOpen, Target } from 'lucide-react';
+import { GraduationCap, Award, CheckCircle, Play, BookOpen, Target } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { createPageUrl } from '@/utils';
 
 export default function SecurityTraining() {
   const [user, setUser] = useState(null);
-  const queryClient = useQueryClient();
 
-  React.useEffect(() => {
+  useEffect(() => {
     const getUser = async () => {
       try {
         const currentUser = await base44.auth.me();
@@ -174,12 +172,12 @@ export default function SecurityTraining() {
                         </Badge>
                       ))}
                     </div>
-                    <Link to={createPageUrl('CourseLab') + '?id=' + course.id}>
-                      <Button className="w-full bg-red-600 hover:bg-red-700">
+                    <Button asChild className="w-full bg-red-600 hover:bg-red-700">
+                      <Link href={`${createPageUrl('CourseLab')}?id=${course.id}`}>
                         <Play className="h-4 w-4 mr-2" />
                         Start Course
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </CardContent>
                 </Card>
               </motion.div>

@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Calendar, Clock, Trash2 } from 'lucide-react';
-import moment from 'moment';
+import { formatDateTime } from '@/utils';
 
 export default function ScanScheduler() {
   const [user, setUser] = useState(null);
@@ -174,7 +174,7 @@ export default function ScanScheduler() {
                     </div>
                     <div className="flex items-center gap-2 mt-2 text-xs text-gray-500">
                       <Clock className="h-3 w-3" />
-                      Next run: {moment(scan.nextRun).format('MMM D, YYYY h:mm A')}
+                      Next run: {formatDateTime(scan.nextRun)}
                     </div>
                   </div>
                   <Button

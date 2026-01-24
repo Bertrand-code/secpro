@@ -1,4 +1,3 @@
-export { default } from '../Components/platform';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Crosshair, BarChart3, Bug } from 'lucide-react';
@@ -10,14 +9,14 @@ const platforms = [
     title: 'Defensive Security',
     description: 'Real-time threat detection, SOC operations, vulnerability management with AI-powered analytics and automated response capabilities.',
     features: ['24/7 Monitoring', 'Incident Response', 'Threat Intelligence', 'Custom Dashboards'],
-    link: '/DefensiveDashboard'
+    link: 'DefensiveDashboard',
   },
   {
     icon: Crosshair,
     title: 'Offensive Security',
     description: 'Penetration testing, red teaming, social engineering, and exploit development to test your defenses against real-world attacks.',
     features: ['Pen Testing', 'Red Team Ops', 'Social Engineering', 'Exploit Analysis'],
-    link: '/OffensiveDashboard'
+    link: 'OffensiveDashboard',
   },
   {
     icon: BarChart3,
@@ -60,7 +59,7 @@ export default function Platform() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="bg-gray-800/50 p-8 rounded-lg border border-gray-700/50 hover:border-red-500/50 transition-all duration-300 cursor-pointer"
-              onClick={() => platform.link && (window.location.href = createPageUrl(platform.link.replace('/', '')))}
+              onClick={() => platform.link && (window.location.href = createPageUrl(platform.link))}
             >
               <div className="flex items-start gap-4 mb-4">
                 <div className="bg-red-600/10 p-3 rounded-lg">

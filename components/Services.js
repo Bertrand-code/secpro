@@ -1,4 +1,3 @@
-export { default } from '../Components/services';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, Users, Building, BrainCircuit } from 'lucide-react';
@@ -54,10 +53,12 @@ export default function Services() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-white">Core Security Services</h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">Comprehensive security solutions powered by AI and delivered by expert security professionals.</p>
-           <div className="mt-6 w-24 h-1 bg-red-500 mx-auto"></div>
+          <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
+            Comprehensive security solutions powered by AI and delivered by expert security professionals.
+          </p>
+          <div className="mt-6 w-24 h-1 bg-red-500 mx-auto"></div>
         </motion.div>
-        
+
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {serviceItems.map((item, index) => (
             <motion.div
