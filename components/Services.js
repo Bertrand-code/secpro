@@ -77,7 +77,7 @@ export default function Services() {
                 <img
                   src={item.image}
                   alt={`${item.title} illustration`}
-                  className="h-36 w-full object-cover"
+                  className="h-24 w-full object-cover md:h-28"
                   loading="lazy"
                 />
               </div>

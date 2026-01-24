@@ -12,7 +12,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="relative z-10 container mx-auto px-6 pb-20 pt-24 lg:pt-28"
+        className="relative z-10 container mx-auto px-6 pb-16 pt-20 lg:pt-24"
       >
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr,0.9fr]">
           <div className="text-center lg:text-left">
@@ -64,7 +64,7 @@ export default function Hero() {
               <img
                 src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80"
                 alt="Security operations center"
-                className="h-[420px] w-full object-cover"
+                className="h-72 w-full object-cover md:h-96"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>

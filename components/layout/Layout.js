@@ -7,6 +7,7 @@ import AIChatWidget from '@/components/AIChatWidget';
 export default function Layout({ children }) {
   const { pathname } = useRouter();
   const isHome = pathname === '/';
+  const isAuthPage = pathname === '/login';
 
   return (
     <div className="min-h-screen bg-slate-950 text-white antialiased">
@@ -14,12 +15,12 @@ export default function Layout({ children }) {
         <div className="absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-red-500/10 blur-[180px]" />
         <div className="absolute top-40 right-0 h-72 w-72 rounded-full bg-blue-500/10 blur-[140px]" />
       </div>
-      <Header />
-      <main className={isHome ? '' : 'pt-24'}>
+      {!isAuthPage && <Header />}
+      <main className={isHome || isAuthPage ? '' : 'pt-24'}>
         {children}
       </main>
-      <Footer />
-      <AIChatWidget />
+      {!isAuthPage && <Footer />}
+      {!isAuthPage && <AIChatWidget />}
     </div>
   );
 }

@@ -69,7 +69,7 @@ export default function Platform() {
                 <img
                   src={platform.image}
                   alt={`${platform.title} illustration`}
-                  className="h-40 w-full object-cover"
+                  className="h-28 w-full object-cover md:h-32"
                   loading="lazy"
                 />
               </div>
