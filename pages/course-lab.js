@@ -4,7 +4,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { CheckCircle, XCircle, ArrowLeft, Lightbulb, Code, Play } from 'lucide-react';
-import Link from 'next/link';
 import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 
@@ -160,12 +159,16 @@ async function saveUser(username, password) {
     <div className="min-h-screen bg-gray-900 py-12">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="mb-6">
-          <Link href={createPageUrl('SecurityTraining')}>
-            <Button variant="ghost" className="text-gray-400 hover:text-white">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Courses
-            </Button>
-          </Link>
+          <Button
+            variant="ghost"
+            className="text-gray-400 hover:text-white"
+            onClick={() => {
+              window.location.href = createPageUrl('SecurityTraining');
+            }}
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Courses
+          </Button>
         </div>
 
         <div className="mb-8">
@@ -287,11 +290,14 @@ async function saveUser(username, password) {
                   <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold text-white mb-2">Course Completed! 🎉</h3>
                   <p className="text-gray-300 mb-4">You've mastered {course.title}</p>
-                  <Link href={createPageUrl('SecurityTraining')}>
-                    <Button className="bg-red-600 hover:bg-red-700">
-                      Back to Training Academy
-                    </Button>
-                  </Link>
+                  <Button
+                    className="bg-red-600 hover:bg-red-700"
+                    onClick={() => {
+                      window.location.href = createPageUrl('SecurityTraining');
+                    }}
+                  >
+                    Back to Training Academy
+                  </Button>
                 </CardContent>
               </Card>
             )}

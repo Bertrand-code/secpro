@@ -6,7 +6,6 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { GraduationCap, Award, CheckCircle, Play, BookOpen, Target } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 import { createPageUrl } from '@/utils';
 
 export default function SecurityTraining() {
@@ -171,12 +170,15 @@ export default function SecurityTraining() {
                         </Badge>
                       ))}
                     </div>
-                    <Link href={createPageUrl('CourseLab') + '?id=' + course.id}>
-                      <Button className="w-full bg-red-600 hover:bg-red-700">
-                        <Play className="h-4 w-4 mr-2" />
-                        Start Course
-                      </Button>
-                    </Link>
+                    <Button
+                      className="w-full bg-red-600 hover:bg-red-700"
+                      onClick={() => {
+                        window.location.href = `${createPageUrl('CourseLab')}?id=${course.id}`;
+                      }}
+                    >
+                      <Play className="h-4 w-4 mr-2" />
+                      Start Course
+                    </Button>
                   </CardContent>
                 </Card>
               </motion.div>
