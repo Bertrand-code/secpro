@@ -1,17 +1,20 @@
-import React, { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
+import { useRouter } from 'next/router';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle, XCircle, ArrowLeft, Lightbulb, Code, Play } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 
 export default function CourseLab() {
-  const location = useLocation();
-  const courseId = new URLSearchParams(location.search).get('id');
+  const router = useRouter();
+  const courseId = useMemo(() => {
+    const { id } = router.query;
+    return typeof id === 'string' ? id : null;
+  }, [router.query]);
   
   const [currentStep, setCurrentStep] = useState(0);
   const [userCode, setUserCode] = useState('');
@@ -160,12 +163,12 @@ async function saveUser(username, password) {
     <div className="min-h-screen bg-gray-900 py-12">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="mb-6">
-          <Link to={createPageUrl('SecurityTraining')}>
-            <Button variant="ghost" className="text-gray-400 hover:text-white">
+          <Button asChild variant="ghost" className="text-gray-400 hover:text-white">
+            <Link href={createPageUrl('SecurityTraining')}>
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Courses
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
 
         <div className="mb-8">
@@ -287,11 +290,11 @@ async function saveUser(username, password) {
                   <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold text-white mb-2">Course Completed! 🎉</h3>
                   <p className="text-gray-300 mb-4">You've mastered {course.title}</p>
-                  <Link to={createPageUrl('SecurityTraining')}>
-                    <Button className="bg-red-600 hover:bg-red-700">
+                  <Button asChild className="bg-red-600 hover:bg-red-700">
+                    <Link href={createPageUrl('SecurityTraining')}>
                       Back to Training Academy
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
             )}

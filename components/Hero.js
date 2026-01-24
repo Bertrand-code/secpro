@@ -1,4 +1,3 @@
-export { default } from './Hero';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
@@ -7,7 +6,7 @@ export default function Hero() {
   return (
     <section className="relative h-screen flex items-center justify-center text-center overflow-hidden bg-gray-900">
       <div className="absolute inset-0 bg-grid-red-500/10 [mask-image:linear-gradient(to_bottom,white_20%,transparent_100%)]"></div>
-       <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent"></div>
       
       <motion.div
         initial={{ opacity: 0, y: 20 }}

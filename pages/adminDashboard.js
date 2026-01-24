@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Users, UserCheck, Clock, Shield } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { createPageUrl } from '@/utils';
 
 export default function AdminDashboard() {
   const [user, setUser] = useState(null);
@@ -15,11 +16,11 @@ export default function AdminDashboard() {
       try {
         const currentUser = await base44.auth.me();
         if (currentUser.role !== 'admin') {
-          window.location.href = '/';
+          window.location.href = createPageUrl('Home');
         }
         setUser(currentUser);
       } catch {
-        window.location.href = '/';
+        window.location.href = createPageUrl('Home');
       }
     };
     checkAuth();
@@ -152,13 +153,13 @@ contact@secpro.com`
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-3xl font-bold text-white">Admin Dashboard</h1>
           <div className="flex gap-3">
-            <Button variant="outline" onClick={() => window.location.href = '/UserManagement'}>
+            <Button variant="outline" onClick={() => window.location.href = createPageUrl('UserManagement')}>
               User Management
             </Button>
-            <Button variant="outline" onClick={() => window.location.href = '/AdminNotepad'}>
+            <Button variant="outline" onClick={() => window.location.href = createPageUrl('AdminNotepad')}>
               Notepad
             </Button>
-            <Button variant="outline" onClick={() => window.location.href = '/SecurityDocumentation'}>
+            <Button variant="outline" onClick={() => window.location.href = createPageUrl('SecurityDocumentation')}>
               Security Docs
             </Button>
             <Button variant="outline" onClick={() => base44.auth.logout()}>

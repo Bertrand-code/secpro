@@ -44,15 +44,24 @@ export default function AIChatWidget() {
 
     const conversationHistory = messages.map(m => `${m.role === 'user' ? 'User' : 'SecBot'}: ${m.content}`).join('\n');
     
-    const response = await base44.integrations.Core.InvokeLLM({
-      prompt: `${SYSTEM_CONTEXT}\n\nConversation so far:\n${conversationHistory}\n\nUser: ${userMessage}\n\nSecBot:`,
-    });
+    try {
+      const response = await base44.integrations.Core.InvokeLLM({
+        prompt: `${SYSTEM_CONTEXT}\n\nConversation so far:\n${conversationHistory}\n\nUser: ${userMessage}\n\nSecBot:`,
+      });
 
-    setMessages(prev => [...prev, { role: 'assistant', content: response }]);
-    setIsLoading(false);
+      setMessages((prev) => [...prev, { role: 'assistant', content: response }]);
+    } catch (error) {
+      console.error('Failed to fetch assistant response:', error);
+      setMessages((prev) => [
+        ...prev,
+        { role: 'assistant', content: 'Sorry, I ran into an issue. Please try again shortly.' },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const handleKeyPress = (e) => {
+  const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleSend();
@@ -149,7 +158,7 @@ export default function AIChatWidget() {
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  onKeyPress={handleKeyPress}
+                  onKeyDown={handleKeyDown}
                   placeholder="Ask about our platform..."
                   className="flex-1 bg-gray-800 border-gray-700 text-white placeholder:text-gray-500 focus:border-red-500"
                 />

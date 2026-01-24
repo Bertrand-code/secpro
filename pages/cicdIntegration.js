@@ -1,19 +1,27 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { GitBranch, Github, GitlabIcon as GitLab, Code, Copy, CheckCircle } from 'lucide-react';
-import { toast } from 'sonner';
 
 export default function CICDIntegration() {
   const [copied, setCopied] = useState(null);
+  const [copyMessage, setCopyMessage] = useState('');
 
-  const copyToClipboard = (text, id) => {
-    navigator.clipboard.writeText(text);
-    setCopied(id);
-    toast.success('Copied to clipboard');
-    setTimeout(() => setCopied(null), 2000);
+  const copyToClipboard = async (text, id) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(id);
+      setCopyMessage('Copied to clipboard.');
+    } catch (error) {
+      console.error('Failed to copy:', error);
+      setCopyMessage('Copy failed. Select and copy manually.');
+    }
+
+    setTimeout(() => {
+      setCopied(null);
+      setCopyMessage('');
+    }, 2000);
   };
 
   const githubAction = `name: SecPro Security Scan
@@ -296,6 +304,12 @@ CMD ["sh", "-c", "curl -X POST https://api.secpro.com/scan -H 'Authorization: Be
             </Card>
           </TabsContent>
         </Tabs>
+
+        {copyMessage && (
+          <p className="text-sm text-green-400 mb-8" role="status">
+            {copyMessage}
+          </p>
+        )}
 
         <Card className="bg-gradient-to-br from-red-900/20 to-orange-900/20 border-red-500/30">
           <CardContent className="pt-6">

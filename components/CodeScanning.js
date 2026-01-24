@@ -1,4 +1,3 @@
-export { default } from '../Components/codeScanning';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Upload, GitBranch, AlertTriangle, CheckCircle, Clock } from 'lucide-react';
@@ -40,7 +39,7 @@ export default function CodeScanning() {
               <h3 className="text-2xl font-bold text-white mb-6">Upload & Scan</h3>
               
               <div className="space-y-6">
-                <div 
+                <div
                   onClick={() => window.location.href = createPageUrl('CodeScanner')}
                   className="border-2 border-dashed border-gray-600 rounded-lg p-8 text-center hover:border-red-500 transition-colors cursor-pointer"
                 >

@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Users, UserPlus, Mail, Shield, Search, Trash2, Edit } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { createPageUrl } from '@/utils';
 
 export default function UserManagement() {
   const [user, setUser] = useState(null);
@@ -21,11 +22,11 @@ export default function UserManagement() {
       try {
         const currentUser = await base44.auth.me();
         if (currentUser.role !== 'admin') {
-          window.location.href = '/';
+          window.location.href = createPageUrl('Home');
         }
         setUser(currentUser);
       } catch {
-        window.location.href = '/';
+        window.location.href = createPageUrl('Home');
       }
     };
     checkAuth();

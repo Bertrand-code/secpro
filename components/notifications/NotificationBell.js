@@ -5,7 +5,7 @@ import { Bell, X, CheckCircle, AlertTriangle, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { motion, AnimatePresence } from 'framer-motion';
-import moment from 'moment';
+import { formatRelativeTime } from '@/utils';
 
 export default function NotificationBell() {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,8 +32,7 @@ export default function NotificationBell() {
   });
 
   const markAsReadMutation = useMutation({
-    mutationFn: (notificationId) => 
-      base44.entities.Notification.update(notificationId, { isRead: true }),
+    mutationFn: (notificationId) => base44.entities.Notification.update(notificationId, { isRead: true }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
     },
@@ -46,7 +45,7 @@ export default function NotificationBell() {
     },
   });
 
-  const unreadCount = notifications.filter(n => !n.isRead).length;
+  const unreadCount = notifications.filter((notification) => !notification.isRead).length;
 
   const getIcon = (type) => {
     switch (type) {
@@ -134,7 +133,7 @@ export default function NotificationBell() {
                             </p>
                             <div className="flex justify-between items-center mt-2">
                               <span className="text-xs text-gray-500">
-                                {moment(notification.created_date).fromNow()}
+                                {formatRelativeTime(notification.created_date)}
                               </span>
                               {!notification.isRead && (
                                 <Button

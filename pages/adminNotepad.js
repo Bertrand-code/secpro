@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { StickyNote, Plus, Trash2, Pin, Edit, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import moment from 'moment';
+import { createPageUrl, formatDateTime } from '@/utils';
 
 export default function AdminNotepad() {
   const [user, setUser] = useState(null);
@@ -30,11 +30,11 @@ export default function AdminNotepad() {
       try {
         const currentUser = await base44.auth.me();
         if (currentUser.role !== 'admin') {
-          window.location.href = '/';
+          window.location.href = createPageUrl('Home');
         }
         setUser(currentUser);
       } catch {
-        window.location.href = '/';
+        window.location.href = createPageUrl('Home');
       }
     };
     checkAuth();
@@ -258,7 +258,7 @@ export default function AdminNotepad() {
                       </div>
                       <h3 className="font-bold text-white">{note.title}</h3>
                       <p className="text-xs text-gray-500 mt-1">
-                        {moment(note.created_date).format('MMM D, YYYY h:mm A')}
+                        {formatDateTime(note.created_date)}
                       </p>
                     </div>
                     <div className="flex gap-2">
