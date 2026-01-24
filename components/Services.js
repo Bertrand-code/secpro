@@ -7,21 +7,25 @@ const serviceItems = [
     icon: Target,
     title: 'AI Security',
     description: 'Advanced AI-powered threat detection, anomaly identification, and predictive security analytics to stay ahead of emerging threats.',
+    image: 'https://images.unsplash.com/photo-1525182008055-f88b95ff7980?auto=format&fit=crop&w=1200&q=80'
   },
   {
     icon: Users,
     title: 'API Security & Exploits',
     description: 'Comprehensive API security testing, vulnerability discovery, and exploit analysis to secure your API endpoints and integrations.',
+    image: 'https://images.unsplash.com/photo-1557597774-9d6a8e25b0a3?auto=format&fit=crop&w=1200&q=80'
   },
   {
     icon: Building,
     title: 'Penetration Testing',
     description: 'Full-spectrum offensive security testing across networks, applications, cloud infrastructure, and mobile platforms.',
+    image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80'
   },
   {
     icon: BrainCircuit,
     title: 'Red Team Operations',
     description: 'Real-world attack simulations combining technical exploits, social engineering, and physical security assessments.',
+    image: 'https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1200&q=80'
   },
 ];
 
@@ -69,6 +73,14 @@ export default function Services() {
               viewport={{ once: true, amount: 0.5 }}
               className="glass-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-red-500/60 group"
             >
+              <div className="mb-6 overflow-hidden rounded-2xl border border-slate-800/70">
+                <img
+                  src={item.image}
+                  alt={`${item.title} illustration`}
+                  className="h-36 w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
               <div className="mb-6">
                 <item.icon className="h-10 w-10 text-red-500" />
               </div>

@@ -4,11 +4,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './Logo';
 import { createPageUrl } from '@/utils';
 
-const NavItem = ({ children, href, onClick }) => (
+const NavItem = ({ children, href, onClick, className = '' }) => (
   <a
     href={href}
     onClick={onClick}
-    className="rounded-full px-3 py-2 text-sm font-medium text-slate-300 transition-all duration-300 hover:bg-slate-800/70 hover:text-white"
+    className={`rounded-full px-3 py-2 text-sm font-medium text-slate-300 transition-all duration-300 hover:bg-slate-800/70 hover:text-white ${className}`}
   >
     {children}
   </a>
@@ -64,20 +64,28 @@ export default function Header() {
         }`}
       >
         <div className="container mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
+          <div className="grid items-center gap-4 md:grid-cols-[auto,1fr,auto]">
             <a href={createPageUrl('Home')} className="flex items-center gap-2">
               <Logo className="h-8 w-auto" />
               <span className="text-xl font-semibold tracking-wide text-white">SecPro</span>
             </a>
-            <nav className="hidden md:flex items-center gap-8">
-              {navLinks.map(link => <NavItem key={link.name} href={link.href} onClick={(e) => {
-                if (!link.isPage && window.location.pathname !== '/') {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }
-              }}>{link.name}</NavItem>)}
+            <nav className="hidden md:flex items-center justify-center gap-2">
+              {navLinks.map(link => (
+                <NavItem
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => {
+                    if (!link.isPage && window.location.pathname !== '/') {
+                      e.preventDefault();
+                      handleNavClick(link.href);
+                    }
+                  }}
+                >
+                  {link.name}
+                </NavItem>
+              ))}
             </nav>
-            <div className="hidden md:block">
+            <div className="hidden md:flex items-center justify-end">
               <a
                 href="#trial"
                 onClick={(e) => {
@@ -91,7 +99,7 @@ export default function Header() {
                 Start Free Trial
               </a>
             </div>
-            <div className="md:hidden">
+            <div className="md:hidden flex items-center justify-end">
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="rounded-full border border-slate-700 bg-slate-900/60 p-2 text-white"
@@ -104,34 +112,54 @@ export default function Header() {
       </header>
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            variants={menuVariants}
-            initial="closed"
-            animate="open"
-            exit="closed"
-            className="fixed top-16 left-0 right-0 bg-slate-950/95 backdrop-blur-lg z-40 p-6 md:hidden"
-          >
-            <nav className="flex flex-col gap-6 items-center">
-              {navLinks.map(link => <NavItem key={link.name} href={link.href} onClick={(e) => {
-                if (!link.isPage && window.location.pathname !== '/') {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }
-              }}>{link.name}</NavItem>)}
-              <a
-                href="#trial"
-                onClick={(e) => {
-                  if (window.location.pathname !== '/') {
-                    e.preventDefault();
-                    window.location.href = '/#trial';
-                  }
-                }}
-                className="bg-red-600 text-white w-full text-center px-5 py-3 rounded-md text-sm font-semibold hover:bg-red-700 transition-colors duration-300"
-              >
-                Start Free Trial
-              </a>
-            </nav>
-          </motion.div>
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur"
+              onClick={() => setIsOpen(false)}
+            />
+            <motion.div
+              variants={menuVariants}
+              initial="closed"
+              animate="open"
+              exit="closed"
+              className="fixed left-1/2 top-20 z-50 w-[90%] max-w-sm -translate-x-1/2 rounded-2xl border border-slate-800 bg-slate-950/95 p-6 md:hidden"
+            >
+              <nav className="flex flex-col gap-2">
+                {navLinks.map(link => (
+                  <NavItem
+                    key={link.name}
+                    href={link.href}
+                    className="w-full text-center"
+                    onClick={(e) => {
+                      if (!link.isPage && window.location.pathname !== '/') {
+                        e.preventDefault();
+                        handleNavClick(link.href);
+                      }
+                      setIsOpen(false);
+                    }}
+                  >
+                    {link.name}
+                  </NavItem>
+                ))}
+                <a
+                  href="#trial"
+                  onClick={(e) => {
+                    if (window.location.pathname !== '/') {
+                      e.preventDefault();
+                      window.location.href = '/#trial';
+                    }
+                    setIsOpen(false);
+                  }}
+                  className="mt-3 inline-flex items-center justify-center rounded-full bg-red-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-red-500/20 transition-colors duration-300 hover:bg-red-500"
+                >
+                  Start Free Trial
+                </a>
+              </nav>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

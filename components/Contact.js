@@ -93,19 +93,19 @@ export default function Contact() {
             ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
-                <Input name="fullName" placeholder="Full Name *" value={formData.fullName} onChange={handleChange} required className="bg-gray-900 border-gray-700 text-white focus:border-red-500" />
-                <Input name="companyName" placeholder="Company Name *" value={formData.companyName} onChange={handleChange} required className="bg-gray-900 border-gray-700 text-white focus:border-red-500" />
+                <Input name="fullName" placeholder="Full Name *" value={formData.fullName} onChange={handleChange} required />
+                <Input name="companyName" placeholder="Company Name *" value={formData.companyName} onChange={handleChange} required />
               </div>
               <div className="grid md:grid-cols-2 gap-6">
-                <Input name="workEmail" type="email" placeholder="Work Email *" value={formData.workEmail} onChange={handleChange} required className="bg-gray-900 border-gray-700 text-white focus:border-red-500" />
-                <Input name="phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} className="bg-gray-900 border-gray-700 text-white focus:border-red-500" />
+                <Input name="workEmail" type="email" placeholder="Work Email *" value={formData.workEmail} onChange={handleChange} required />
+                <Input name="phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} />
               </div>
               <div>
                 <Select onValueChange={handleSelectChange} value={formData.service}>
-                  <SelectTrigger className="w-full bg-gray-900 border-gray-700 text-white focus:border-red-500">
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Service of Interest *" />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-800 border-gray-700 text-white">
+                  <SelectContent>
                     <SelectItem value="ai_security">AI Security</SelectItem>
                     <SelectItem value="code_scanning">Code Scanning</SelectItem>
                     <SelectItem value="api_security">API Security</SelectItem>
@@ -117,7 +117,7 @@ export default function Contact() {
                 </Select>
               </div>
               <div>
-                <Textarea name="message" placeholder="How can we help you?" value={formData.message} onChange={handleChange} className="bg-gray-900 border-gray-700 text-white focus:border-red-500 h-32" />
+                <Textarea name="message" placeholder="How can we help you?" value={formData.message} onChange={handleChange} className="h-32" />
               </div>
                {status === 'error' && (
                     <Alert variant="destructive" className="bg-red-500/10 border-red-500/30 text-red-300">
@@ -125,7 +125,7 @@ export default function Contact() {
                     </Alert>
                 )}
               <div>
-                <Button type="submit" disabled={status === 'loading'} className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 text-base">
+                <Button type="submit" disabled={status === 'loading'} className="w-full py-3 text-base">
                   {status === 'loading' ? <Loader2 className="animate-spin" /> : <><Send className="mr-2 h-5 w-5" /> Submit Inquiry</>}
                 </Button>
               </div>

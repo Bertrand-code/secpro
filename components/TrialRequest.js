@@ -97,7 +97,6 @@ export default function TrialRequest() {
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
-                    className="bg-gray-900 border-gray-700 text-white"
                     required
                   />
                 </div>
@@ -110,7 +109,6 @@ export default function TrialRequest() {
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="bg-gray-900 border-gray-700 text-white"
                     required
                   />
                 </div>
@@ -125,7 +123,6 @@ export default function TrialRequest() {
                     name="companyName"
                     value={formData.companyName}
                     onChange={handleChange}
-                    className="bg-gray-900 border-gray-700 text-white"
                   />
                 </div>
                 <div>
@@ -136,7 +133,6 @@ export default function TrialRequest() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="bg-gray-900 border-gray-700 text-white"
                   />
                 </div>
               </div>
@@ -147,7 +143,7 @@ export default function TrialRequest() {
                     Interested In *
                   </label>
                   <Select onValueChange={(value) => handleSelectChange('interestedIn', value)} required>
-                    <SelectTrigger className="bg-gray-900 border-gray-700 text-white">
+                    <SelectTrigger>
                       <SelectValue placeholder="Select area" />
                     </SelectTrigger>
                     <SelectContent>
@@ -165,7 +161,7 @@ export default function TrialRequest() {
                     Company Size
                   </label>
                   <Select onValueChange={(value) => handleSelectChange('companySize', value)}>
-                    <SelectTrigger className="bg-gray-900 border-gray-700 text-white">
+                    <SelectTrigger>
                       <SelectValue placeholder="Select size" />
                     </SelectTrigger>
                     <SelectContent>
@@ -186,7 +182,7 @@ export default function TrialRequest() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  className="bg-gray-900 border-gray-700 text-white h-32"
+                    className="h-32"
                 />
               </div>
 
@@ -199,7 +195,7 @@ export default function TrialRequest() {
               <Button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full bg-red-600 hover:bg-red-700 text-white py-6 text-lg"
+                className="w-full py-6 text-lg"
               >
                 {status === 'loading' ? (
                   <>
