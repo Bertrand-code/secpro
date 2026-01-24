@@ -8,7 +8,7 @@ const NavItem = ({ children, href, onClick }) => (
   <a
     href={href}
     onClick={onClick}
-    className="text-sm font-medium text-slate-300 transition-colors duration-300 hover:text-white"
+    className="rounded-full px-3 py-2 text-sm font-medium text-slate-300 transition-all duration-300 hover:bg-slate-800/70 hover:text-white"
   >
     {children}
   </a>
