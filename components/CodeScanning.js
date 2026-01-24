@@ -41,7 +41,7 @@ export default function CodeScanning() {
               <div className="space-y-6">
                 <div 
                   onClick={() => window.location.href = createPageUrl('CodeScanner')}
-                  className="border-2 border-dashed border-slate-600 rounded-xl p-8 text-center hover:border-red-500 transition-colors cursor-pointer bg-slate-950/40"
+                  className="border-2 border-dashed border-slate-600 rounded-xl p-8 text-center hover:border-cyan-400 transition-colors cursor-pointer bg-slate-950/40"
                 >
                   <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                   <p className="text-slate-200 mb-2">Drop your code files here</p>

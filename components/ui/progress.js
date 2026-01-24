@@ -10,7 +10,7 @@ export function Progress({ value = 0, className, ...props }) {
       {...props}
     >
       <div
-        className="h-full bg-red-500 transition-all duration-300"
+        className="h-full bg-gradient-to-r from-cyan-400 to-indigo-400 transition-all duration-300"
         style={{ width: `${clamped}%` }}
       />
     </div>

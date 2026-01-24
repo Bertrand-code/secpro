@@ -27,7 +27,7 @@ const steps = [
 
 export default function Methodology() {
   return (
-    <section id="methodology" className="py-20 md:py-32 bg-gray-900 border-t border-gray-800">
+    <section id="methodology" className="py-20 md:py-32 bg-[#05070d] border-t border-slate-800">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0 }}
@@ -38,11 +38,11 @@ export default function Methodology() {
         >
           <h2 className="text-3xl md:text-4xl font-bold text-white">Our Attack Methodology</h2>
           <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">We follow a structured, intelligence-driven approach to emulate sophisticated threats with precision.</p>
-          <div className="mt-6 w-24 h-1 bg-red-500 mx-auto"></div>
+          <div className="mt-6 w-24 h-1 bg-gradient-to-r from-cyan-400 to-indigo-400 mx-auto"></div>
         </motion.div>
         
         <div className="relative">
-          <div className="absolute left-1/2 -translate-x-1/2 top-10 bottom-10 w-0.5 bg-gray-700 hidden lg:block" aria-hidden="true"></div>
+          <div className="absolute left-1/2 -translate-x-1/2 top-10 bottom-10 w-0.5 bg-slate-800 hidden lg:block" aria-hidden="true"></div>
           {steps.map((step, index) => (
             <motion.div
               key={index}
@@ -54,10 +54,10 @@ export default function Methodology() {
             >
               <div className="flex lg:flex-row flex-col items-center w-full">
                 <div className={`flex-1 lg:w-1/2 ${index % 2 === 0 ? 'lg:pr-16 lg:text-right' : 'lg:pl-16 lg:order-2'}`}>
-                  <h3 className="text-2xl font-bold text-red-500 mb-2">{`Step ${index + 1}: ${step.title}`}</h3>
+                  <h3 className="text-2xl font-bold text-cyan-300 mb-2">{`Step ${index + 1}: ${step.title}`}</h3>
                   <p className="text-gray-400">{step.description}</p>
                 </div>
-                <div className="flex-shrink-0 w-20 h-20 rounded-full bg-gray-800 border-2 border-red-500 flex items-center justify-center my-4 lg:my-0 lg:order-1">
+                <div className="flex-shrink-0 w-20 h-20 rounded-full bg-slate-900 border-2 border-cyan-400 flex items-center justify-center my-4 lg:my-0 lg:order-1">
                   <step.icon className="h-10 w-10 text-white" />
                 </div>
                  <div className="flex-1 lg:w-1/2 hidden lg:block"></div>

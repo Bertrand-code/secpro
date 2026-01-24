@@ -48,7 +48,7 @@ export function TabsTrigger({ value, className, ...props }) {
       onClick={() => context?.setValue(value)}
       className={cn(
         'rounded-full px-4 py-1.5 text-sm font-medium text-slate-300 transition-colors',
-        isActive ? 'bg-red-600 text-white shadow shadow-red-500/30' : 'hover:text-white',
+        isActive ? 'bg-cyan-400 text-slate-950 shadow shadow-cyan-500/30' : 'hover:text-white',
         className
       )}
       {...props}

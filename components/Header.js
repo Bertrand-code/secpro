@@ -6,7 +6,7 @@ const NavItem = ({ children, href, onClick, className = '' }) => (
   <a
     href={href}
     onClick={onClick}
-    className={`rounded-full px-3 py-2 text-sm font-medium text-slate-300 transition-all duration-300 hover:bg-slate-800/70 hover:text-white ${className}`}
+    className={`rounded-full px-3 py-2 text-sm font-medium text-slate-200 transition-all duration-300 hover:bg-cyan-500/10 hover:text-white ${className}`}
   >
     {children}
   </a>
@@ -45,8 +45,8 @@ export default function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-slate-950/90 backdrop-blur-lg border-b border-slate-800 shadow-lg shadow-black/20'
-            : 'bg-slate-950/40 backdrop-blur'
+            ? 'bg-[#05070d]/90 backdrop-blur-lg border-b border-slate-800 shadow-lg shadow-black/20'
+            : 'bg-[#05070d]/50 backdrop-blur'
         }`}
       >
         <div className="container mx-auto px-6 py-4">
@@ -80,7 +80,7 @@ export default function Header() {
                     window.location.href = '/#trial';
                   }
                 }}
-                className="inline-flex items-center rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-red-500/20 transition-colors duration-300 hover:bg-red-500"
+                className="inline-flex items-center rounded-full bg-cyan-400 px-5 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-colors duration-300 hover:bg-cyan-300"
               >
                 Start Free Trial
               </a>

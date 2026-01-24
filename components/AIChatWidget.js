@@ -79,7 +79,7 @@ export default function AIChatWidget() {
             exit={{ scale: 0 }}
             whileHover={{ scale: 1.1 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-50 bg-red-600 hover:bg-red-700 text-white p-4 rounded-full shadow-lg"
+            className="fixed bottom-6 right-6 z-50 bg-cyan-400 hover:bg-cyan-300 text-slate-950 p-4 rounded-full shadow-lg shadow-cyan-500/20"
           >
             <MessageCircle className="h-6 w-6" />
           </motion.button>
@@ -93,13 +93,13 @@ export default function AIChatWidget() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-48px)] bg-gray-900 border border-gray-700 rounded-xl shadow-2xl overflow-hidden"
+            className="fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-48px)] bg-slate-950 border border-slate-800 rounded-xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-gray-800 border-b border-gray-700 p-4 flex items-center justify-between">
+            <div className="bg-slate-900 border-b border-slate-800 p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="bg-red-600 p-2 rounded-lg">
-                  <Bot className="h-5 w-5 text-white" />
+                <div className="bg-cyan-400 p-2 rounded-lg">
+                  <Bot className="h-5 w-5 text-slate-950" />
                 </div>
                 <div>
                   <h3 className="text-white font-semibold">SecBot</h3>
@@ -122,18 +122,18 @@ export default function AIChatWidget() {
                   className={`flex gap-3 ${message.role === 'user' ? 'flex-row-reverse' : ''}`}
                 >
                   <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
-                    message.role === 'user' ? 'bg-gray-700' : 'bg-red-600'
+                    message.role === 'user' ? 'bg-slate-800' : 'bg-cyan-400'
                   }`}>
                     {message.role === 'user' ? (
                       <User className="h-4 w-4 text-white" />
                     ) : (
-                      <Bot className="h-4 w-4 text-white" />
+                      <Bot className="h-4 w-4 text-slate-950" />
                     )}
                   </div>
                   <div className={`max-w-[75%] p-3 rounded-lg ${
                     message.role === 'user' 
-                      ? 'bg-red-600 text-white' 
-                      : 'bg-gray-800 text-gray-300'
+                      ? 'bg-cyan-400 text-slate-950' 
+                      : 'bg-slate-900 text-slate-300'
                   }`}>
                     <p className="text-sm">{message.content}</p>
                   </div>
@@ -141,10 +141,10 @@ export default function AIChatWidget() {
               ))}
               {isLoading && (
                 <div className="flex gap-3">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red-600 flex items-center justify-center">
-                    <Bot className="h-4 w-4 text-white" />
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-400 flex items-center justify-center">
+                    <Bot className="h-4 w-4 text-slate-950" />
                   </div>
-                  <div className="bg-gray-800 p-3 rounded-lg">
+                  <div className="bg-slate-900 p-3 rounded-lg">
                     <Loader2 className="h-4 w-4 text-gray-400 animate-spin" />
                   </div>
                 </div>
@@ -153,19 +153,19 @@ export default function AIChatWidget() {
             </div>
 
             {/* Input */}
-            <div className="border-t border-gray-700 p-4">
+            <div className="border-t border-slate-800 p-4">
               <div className="flex gap-2">
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Ask about our platform..."
-                  className="flex-1 bg-gray-800 border-gray-700 text-white placeholder:text-gray-500 focus:border-red-500"
+                  className="flex-1 bg-slate-900 border-slate-800 text-white placeholder:text-gray-500 focus:border-cyan-400"
                 />
                 <Button
                   onClick={handleSend}
                   disabled={isLoading || !input.trim()}
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  className="bg-cyan-400 hover:bg-cyan-300 text-slate-950"
                 >
                   <Send className="h-4 w-4" />
                 </Button>

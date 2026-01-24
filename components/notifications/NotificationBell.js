@@ -53,7 +53,7 @@ export default function NotificationBell() {
       case 'success': return <CheckCircle className="h-5 w-5 text-green-500" />;
       case 'warning': return <AlertTriangle className="h-5 w-5 text-yellow-500" />;
       case 'error': return <AlertTriangle className="h-5 w-5 text-red-500" />;
-      default: return <Info className="h-5 w-5 text-blue-500" />;
+      default: return <Info className="h-5 w-5 text-cyan-400" />;
     }
   };
 
@@ -69,7 +69,7 @@ export default function NotificationBell() {
       >
         <Bell className="h-5 w-5" />
         {unreadCount > 0 && (
-          <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center bg-red-500 text-white text-xs">
+          <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center bg-cyan-400 text-slate-950 text-xs">
             {unreadCount > 9 ? '9+' : unreadCount}
           </Badge>
         )}
@@ -89,26 +89,26 @@ export default function NotificationBell() {
               initial={{ opacity: 0, y: -10, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              className="absolute right-0 mt-2 w-96 bg-gray-800 border border-gray-700 rounded-lg shadow-xl z-50 max-h-[500px] flex flex-col"
+              className="absolute right-0 mt-2 w-96 bg-slate-900 border border-slate-800 rounded-lg shadow-xl z-50 max-h-[500px] flex flex-col"
             >
-              <div className="p-4 border-b border-gray-700">
+              <div className="p-4 border-b border-slate-800">
                 <h3 className="font-bold text-white">Notifications</h3>
-                <p className="text-xs text-gray-400">{unreadCount} unread</p>
+                <p className="text-xs text-slate-400">{unreadCount} unread</p>
               </div>
 
               <div className="overflow-y-auto flex-1">
                 {notifications.length === 0 ? (
-                  <div className="p-8 text-center text-gray-400">
+                  <div className="p-8 text-center text-slate-400">
                     <Bell className="h-12 w-12 mx-auto mb-2 opacity-30" />
                     <p>No notifications yet</p>
                   </div>
                 ) : (
-                  <div className="divide-y divide-gray-700">
+                  <div className="divide-y divide-slate-800">
                     {notifications.map((notification) => (
                       <div
                         key={notification.id}
-                        className={`p-4 hover:bg-gray-750 transition-colors ${
-                          !notification.isRead ? 'bg-gray-800/50' : ''
+                        className={`p-4 hover:bg-slate-800/80 transition-colors ${
+                          !notification.isRead ? 'bg-slate-900/60' : ''
                         }`}
                       >
                         <div className="flex gap-3">
@@ -129,18 +129,18 @@ export default function NotificationBell() {
                                 <X className="h-4 w-4" />
                               </Button>
                             </div>
-                            <p className="text-sm text-gray-400 mt-1">
+                            <p className="text-sm text-slate-400 mt-1">
                               {notification.message}
                             </p>
                             <div className="flex justify-between items-center mt-2">
-                              <span className="text-xs text-gray-500">
+                              <span className="text-xs text-slate-500">
                                 {formatRelativeTime(notification.created_date)}
                               </span>
                               {!notification.isRead && (
                                 <Button
                                   variant="ghost"
                                   size="sm"
-                                  className="text-xs text-blue-400 hover:text-blue-300"
+                                  className="text-xs text-cyan-300 hover:text-cyan-200"
                                   onClick={() => markAsReadMutation.mutate(notification.id)}
                                 >
                                   Mark as read

@@ -50,10 +50,10 @@ export default function GRC() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="glass-card p-6 transition-all hover:-translate-y-1 hover:border-red-500/60"
+              className="glass-card p-6 transition-all hover:-translate-y-1 hover:border-cyan-400/60"
             >
-              <div className="bg-red-600/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                <service.icon className="h-6 w-6 text-red-500" />
+              <div className="bg-cyan-500/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                <service.icon className="h-6 w-6 text-cyan-400" />
               </div>
               <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
               <p className="text-slate-300 text-sm">{service.description}</p>
@@ -65,7 +65,7 @@ export default function GRC() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-red-900/20 to-slate-900/60 p-8 md:p-12 rounded-2xl border border-red-900/30 shadow-xl shadow-slate-950/40"
+          className="bg-gradient-to-r from-cyan-500/10 to-slate-900/60 p-8 md:p-12 rounded-2xl border border-cyan-500/20 shadow-xl shadow-slate-950/40"
         >
           <div className="max-w-3xl mx-auto text-center">
             <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
@@ -76,15 +76,15 @@ export default function GRC() {
             </p>
             <div className="grid md:grid-cols-3 gap-6 mt-8">
               <div className="text-center">
-                <div className="text-3xl font-bold text-red-500 mb-2">$XXM</div>
+                <div className="text-3xl font-bold text-cyan-400 mb-2">$XXM</div>
                 <p className="text-sm text-gray-400">Potential Risk Exposure</p>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-red-500 mb-2">XX%</div>
+                <div className="text-3xl font-bold text-cyan-400 mb-2">XX%</div>
                 <p className="text-sm text-gray-400">Compliance Coverage</p>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-red-500 mb-2">XX Days</div>
+                <div className="text-3xl font-bold text-cyan-400 mb-2">XX Days</div>
                 <p className="text-sm text-gray-400">Average Remediation Time</p>
               </div>
             </div>

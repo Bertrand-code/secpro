@@ -35,7 +35,7 @@ export default function ApiDocumentation() {
             <div className="grid grid-cols-2 gap-4 mb-8">
               {apiFeatures.map((feature, index) => (
                 <div key={index} className="glass-card p-6">
-                  <feature.icon className="h-8 w-8 text-red-500 mb-3" />
+                  <feature.icon className="h-8 w-8 text-cyan-400 mb-3" />
                   <h4 className="font-bold text-white mb-1">{feature.title}</h4>
                   <p className="text-xs text-slate-400">{feature.description}</p>
                 </div>
@@ -61,9 +61,9 @@ export default function ApiDocumentation() {
             className="glass-card p-6 font-mono text-sm"
           >
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-3 h-3 rounded-full bg-red-500"></div>
-              <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div className="w-3 h-3 rounded-full bg-green-500"></div>
+              <div className="w-3 h-3 rounded-full bg-cyan-400"></div>
+              <div className="w-3 h-3 rounded-full bg-indigo-400"></div>
+              <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
               <span className="ml-auto text-xs text-gray-500">API Example</span>
             </div>
             <pre className="text-slate-200 overflow-x-auto">
@@ -95,7 +95,7 @@ export default function ApiDocumentation() {
         >
           <a
             href="#trial"
-            className="inline-block bg-red-600 text-white px-8 py-3 rounded-md font-semibold hover:bg-red-700 transition-colors"
+            className="inline-block bg-cyan-400 text-slate-950 px-8 py-3 rounded-md font-semibold hover:bg-cyan-300 transition-colors"
           >
             Get API Access with Free Trial
           </a>

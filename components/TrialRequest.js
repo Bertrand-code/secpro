@@ -82,7 +82,7 @@ export default function TrialRequest() {
               <p className="text-gray-400 mb-6">
                 We'll review your trial request and send you access credentials within 24 hours.
               </p>
-              <Button onClick={() => setStatus('idle')} className="bg-red-600 hover:bg-red-700">
+              <Button onClick={() => setStatus('idle')} className="bg-cyan-400 text-slate-950 hover:bg-cyan-300">
                 Submit Another Request
               </Button>
             </div>

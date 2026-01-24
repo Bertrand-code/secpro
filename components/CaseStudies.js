@@ -49,7 +49,7 @@ const caseStudies = [
 
 export default function CaseStudies() {
   return (
-    <section id="casestudies" className="py-20 md:py-32 bg-gray-900/50 border-t border-gray-800">
+    <section id="casestudies" className="py-20 md:py-32 bg-[#05070d] border-t border-slate-800">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0 }}
@@ -60,7 +60,7 @@ export default function CaseStudies() {
         >
           <h2 className="text-3xl md:text-4xl font-bold text-white">Real-World Impact</h2>
           <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">We don't just find vulnerabilities; we help our clients prevent disaster. See how our work translates to tangible security improvements.</p>
-          <div className="mt-6 w-24 h-1 bg-red-500 mx-auto"></div>
+          <div className="mt-6 w-24 h-1 bg-gradient-to-r from-cyan-400 to-indigo-400 mx-auto"></div>
         </motion.div>
 
         <div className="grid lg:grid-cols-3 gap-8">
@@ -71,13 +71,13 @@ export default function CaseStudies() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gray-800/50 border border-gray-700/50 rounded-lg p-8 flex flex-col"
+              className="bg-slate-900/60 border border-slate-800/60 rounded-lg p-8 flex flex-col"
             >
               <div className="flex items-center gap-4 mb-6">
                 <FictionalLogo name={study.logoName} />
                 <div>
                   <h3 className="text-xl font-bold text-white">{study.title}</h3>
-                  <p className="text-red-500 font-semibold">{study.client}</p>
+                  <p className="text-cyan-300 font-semibold">{study.client}</p>
                 </div>
               </div>
               <div className="space-y-4 text-gray-400">

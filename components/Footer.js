@@ -4,7 +4,7 @@ import Logo from './Logo';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-800/80 bg-slate-950">
+    <footer className="border-t border-slate-800/80 bg-[#05070d]">
       <div className="container mx-auto px-6 py-14">
         <div className="grid md:grid-cols-3 gap-8">
           <div>
@@ -20,18 +20,18 @@ export default function Footer() {
             <h3 className="text-white font-semibold mb-4">Contact Information</h3>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <MapPin className="text-red-500 h-4 w-4 mt-0.5 flex-shrink-0" />
+                <MapPin className="text-cyan-400 h-4 w-4 mt-0.5 flex-shrink-0" />
                 <div className="text-sm text-slate-400">
                   <div>622 Rainier Ave S</div>
                   <div>Seattle, WA 98144</div>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <Phone className="text-red-500 h-4 w-4 flex-shrink-0" />
+                <Phone className="text-cyan-400 h-4 w-4 flex-shrink-0" />
                 <span className="text-sm text-slate-400">(206) 555-0199</span>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="text-red-500 h-4 w-4 flex-shrink-0" />
+                <Mail className="text-cyan-400 h-4 w-4 flex-shrink-0" />
                 <span className="text-sm text-slate-400">contact@secpro.com</span>
               </div>
             </div>

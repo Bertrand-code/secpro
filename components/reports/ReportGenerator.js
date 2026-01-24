@@ -45,7 +45,7 @@ export default function ReportGenerator({ data, title = 'Security Report', type 
   };
 
   return (
-    <Button onClick={handleDownload} className="bg-red-600 hover:bg-red-700 text-white">
+    <Button onClick={handleDownload} className="bg-cyan-400 hover:bg-cyan-300 text-slate-950">
       <Download className="h-4 w-4 mr-2" />
       Download Report
     </Button>

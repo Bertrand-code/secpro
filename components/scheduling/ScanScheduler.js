@@ -74,7 +74,7 @@ export default function ScanScheduler() {
 
   return (
     <div className="space-y-6">
-      <Card className="bg-gray-800 border-gray-700">
+      <Card className="bg-slate-900/70 border-slate-800">
         <CardHeader>
           <CardTitle className="text-white flex items-center gap-2">
             <Calendar className="h-5 w-5" />
@@ -89,7 +89,7 @@ export default function ScanScheduler() {
                 placeholder="https://github.com/user/repo or https://example.com"
                 value={formData.targetUrl}
                 onChange={(e) => setFormData({ ...formData, targetUrl: e.target.value })}
-                className="bg-gray-900 border-gray-700 text-white"
+                className="bg-slate-950/60 border-slate-800 text-white"
                 required
               />
             </div>
@@ -101,7 +101,7 @@ export default function ScanScheduler() {
                   value={formData.scanType} 
                   onValueChange={(value) => setFormData({ ...formData, scanType: value })}
                 >
-                  <SelectTrigger className="bg-gray-900 border-gray-700 text-white">
+                  <SelectTrigger className="bg-slate-950/60 border-slate-800 text-white">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -117,7 +117,7 @@ export default function ScanScheduler() {
                   value={formData.frequency} 
                   onValueChange={(value) => setFormData({ ...formData, frequency: value })}
                 >
-                  <SelectTrigger className="bg-gray-900 border-gray-700 text-white">
+                  <SelectTrigger className="bg-slate-950/60 border-slate-800 text-white">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -136,19 +136,19 @@ export default function ScanScheduler() {
                 type="datetime-local"
                 value={formData.scheduledDate}
                 onChange={(e) => setFormData({ ...formData, scheduledDate: e.target.value })}
-                className="bg-gray-900 border-gray-700 text-white"
+                className="bg-slate-950/60 border-slate-800 text-white"
                 required
               />
             </div>
 
-            <Button type="submit" className="w-full bg-red-600 hover:bg-red-700">
+            <Button type="submit" className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300">
               Schedule Scan
             </Button>
           </form>
         </CardContent>
       </Card>
 
-      <Card className="bg-gray-800 border-gray-700">
+      <Card className="bg-slate-900/70 border-slate-800">
         <CardHeader>
           <CardTitle className="text-white">Scheduled Scans</CardTitle>
         </CardHeader>
@@ -158,7 +158,7 @@ export default function ScanScheduler() {
           ) : (
             <div className="space-y-3">
               {scheduledScans.map((scan) => (
-                <div key={scan.id} className="p-4 bg-gray-900/50 rounded-lg border border-gray-700 flex justify-between items-start">
+                <div key={scan.id} className="p-4 bg-slate-950/50 rounded-lg border border-slate-800 flex justify-between items-start">
                   <div className="flex-1">
                     <h4 className="font-medium text-white mb-1">{scan.targetUrl}</h4>
                     <div className="flex gap-4 text-sm text-gray-400">
