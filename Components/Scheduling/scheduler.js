@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
+import { apiClient } from '@/api/apiClient';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -22,7 +22,7 @@ export default function ScanScheduler() {
   useEffect(() => {
     const getUser = async () => {
       try {
-        const currentUser = await base44.auth.me();
+        const currentUser = await apiClient.auth.me();
         setUser(currentUser);
       } catch (err) {
         console.error('Failed to get user:', err);
@@ -33,12 +33,12 @@ export default function ScanScheduler() {
 
   const { data: scheduledScans = [] } = useQuery({
     queryKey: ['scheduledScans', user?.email],
-    queryFn: () => base44.entities.ScheduledScan.filter({ userEmail: user.email }, '-created_date'),
+    queryFn: () => apiClient.entities.ScheduledScan.filter({ userEmail: user.email }, '-created_date'),
     enabled: !!user,
   });
 
   const createScanMutation = useMutation({
-    mutationFn: (data) => base44.entities.ScheduledScan.create(data),
+    mutationFn: (data) => apiClient.entities.ScheduledScan.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['scheduledScans'] });
       setFormData({
@@ -52,7 +52,7 @@ export default function ScanScheduler() {
   });
 
   const deleteScanMutation = useMutation({
-    mutationFn: (id) => base44.entities.ScheduledScan.delete(id),
+    mutationFn: (id) => apiClient.entities.ScheduledScan.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['scheduledScans'] });
     },

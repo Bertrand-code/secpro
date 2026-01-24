@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { base44 } from '@/api/base44Client';
+import { apiClient } from '@/api/apiClient';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Upload, GitBranch, AlertTriangle, CheckCircle, Clock, Loader2, FileCode, Shield, ChevronDown, ChevronUp, ExternalLink, Globe, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -27,10 +27,10 @@ export default function CodeScanner() {
 
   const checkUserAccess = async () => {
     try {
-      const user = await base44.auth.me();
+      const user = await apiClient.auth.me();
       
       // Check if user has an active trial
-      const trials = await base44.entities.TrialRequest.filter({ 
+      const trials = await apiClient.entities.TrialRequest.filter({ 
         email: user.email,
         status: 'trial_active'
       });
@@ -57,7 +57,7 @@ export default function CodeScanner() {
       }
 
       // Check if user has approved status (converted customer)
-      const converted = await base44.entities.TrialRequest.filter({ 
+      const converted = await apiClient.entities.TrialRequest.filter({ 
         email: user.email,
         status: 'converted'
       });
@@ -96,10 +96,10 @@ export default function CodeScanner() {
     
     try {
       // Upload the file
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_url } = await apiClient.integrations.Core.UploadFile({ file });
       
       // Analyze the code using AI with Nessus/Kali Linux-grade vulnerability scanning
-      const analysis = await base44.integrations.Core.InvokeLLM({
+      const analysis = await apiClient.integrations.Core.InvokeLLM({
         prompt: `You are an expert penetration tester conducting a COMPREHENSIVE security audit using industry-leading methodologies similar to Nessus, OpenVAS, Nikto, Burp Suite, and Kali Linux tools.
 
 🔍 PERFORM MULTI-LAYERED SECURITY ANALYSIS:
@@ -198,8 +198,8 @@ CRITICAL: You MUST find and report ALL vulnerabilities. Be extremely thorough li
       
       // Save scan history and activity log
       try {
-        const user = await base44.auth.me();
-        await base44.entities.ScanHistory.create({
+        const user = await apiClient.auth.me();
+        await apiClient.entities.ScanHistory.create({
           scanType: 'file_upload',
           targetName: file.name,
           summary: analysis.summary || { critical: 0, high: 0, medium: 0, low: 0, total: 0 },
@@ -208,7 +208,7 @@ CRITICAL: You MUST find and report ALL vulnerabilities. Be extremely thorough li
           scannedBy: user.email
         });
 
-        await base44.entities.ActivityLog.create({
+        await apiClient.entities.ActivityLog.create({
           userEmail: user.email,
           action: 'code_scan_performed',
           details: {
@@ -255,7 +255,7 @@ CRITICAL: You MUST find and report ALL vulnerabilities. Be extremely thorough li
       if (isGithub) {
         // GitHub Repository Code Scanning
         scanType = 'github_repository';
-        analysis = await base44.integrations.Core.InvokeLLM({
+        analysis = await apiClient.integrations.Core.InvokeLLM({
           prompt: `You are an ELITE security researcher with access to comprehensive security databases (OWASP, CVE, CWE, NVD, Snyk, GitHub Security Advisories).
 
 Perform INDUSTRY-LEADING code security analysis of GitHub repository: ${urlTrimmed}
@@ -390,7 +390,7 @@ For EACH vulnerability provide:
       } else {
         // Website Infrastructure Scanning
         scanType = 'website_infrastructure';
-        analysis = await base44.integrations.Core.InvokeLLM({
+        analysis = await apiClient.integrations.Core.InvokeLLM({
           prompt: `You are an ELITE penetration tester with 20+ years of experience conducting a COMPREHENSIVE security assessment of the website: ${urlTrimmed}
 
 Use web search extensively to discover vulnerabilities and replicate these industry-leading tools:
@@ -571,8 +571,8 @@ For EACH finding provide:
       
       // Save scan history and activity log
       try {
-        const user = await base44.auth.me();
-        await base44.entities.ScanHistory.create({
+        const user = await apiClient.auth.me();
+        await apiClient.entities.ScanHistory.create({
           scanType: scanType,
           targetName: urlTrimmed,
           summary: analysis.summary || { critical: 0, high: 0, medium: 0, low: 0, total: 0 },
@@ -581,7 +581,7 @@ For EACH finding provide:
           scannedBy: user.email
         });
 
-        await base44.entities.ActivityLog.create({
+        await apiClient.entities.ActivityLog.create({
           userEmail: user.email,
           action: 'code_scan_performed',
           details: {

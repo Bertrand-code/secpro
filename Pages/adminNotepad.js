@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
+import { apiClient } from '@/api/apiClient';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -28,7 +28,7 @@ export default function AdminNotepad() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const currentUser = await base44.auth.me();
+        const currentUser = await apiClient.auth.me();
         if (currentUser.role !== 'admin') {
           window.location.href = '/';
         }
@@ -42,12 +42,12 @@ export default function AdminNotepad() {
 
   const { data: notes = [] } = useQuery({
     queryKey: ['adminNotes'],
-    queryFn: () => base44.entities.AdminNote.list('-created_date'),
+    queryFn: () => apiClient.entities.AdminNote.list('-created_date'),
     enabled: !!user,
   });
 
   const createNoteMutation = useMutation({
-    mutationFn: (data) => base44.entities.AdminNote.create(data),
+    mutationFn: (data) => apiClient.entities.AdminNote.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminNotes'] });
       resetForm();
@@ -55,7 +55,7 @@ export default function AdminNotepad() {
   });
 
   const updateNoteMutation = useMutation({
-    mutationFn: ({ id, data }) => base44.entities.AdminNote.update(id, data),
+    mutationFn: ({ id, data }) => apiClient.entities.AdminNote.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminNotes'] });
       resetForm();
@@ -63,7 +63,7 @@ export default function AdminNotepad() {
   });
 
   const deleteNoteMutation = useMutation({
-    mutationFn: (id) => base44.entities.AdminNote.delete(id),
+    mutationFn: (id) => apiClient.entities.AdminNote.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminNotes'] });
     },

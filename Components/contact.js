@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { base44 } from '@/api/base44Client';
+import { apiClient } from '@/api/apiClient';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,7 +41,7 @@ export default function Contact() {
     }
 
     try {
-      await base44.entities.Lead.create(formData);
+      await apiClient.entities.Lead.create(formData);
       setStatus('success');
       setFormData({
         fullName: '',
