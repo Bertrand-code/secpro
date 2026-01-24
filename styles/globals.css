@@ -150,3 +150,52 @@ select:focus {
   border-color: rgba(239, 68, 68, 0.7);
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
 }
+
+.auth-shell {
+  background: radial-gradient(circle at top, #f8fafc, #e2e8f0 55%, #cbd5f5 100%);
+  color: #0f172a;
+}
+
+.auth-card {
+  border-radius: 2rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 24px 60px -30px rgba(15, 23, 42, 0.35);
+}
+
+.auth-input {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1.25rem;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  padding: 0.85rem 1rem;
+}
+
+.auth-input input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #0f172a;
+}
+
+.auth-input input::placeholder {
+  color: #94a3b8;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.auth-divider span {
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
