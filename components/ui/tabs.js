@@ -30,7 +30,7 @@ export function TabsList({ className, ...props }) {
   return (
     <div
       className={cn(
-        'inline-flex items-center rounded-lg border border-gray-700 bg-gray-800 p-1',
+        'inline-flex items-center rounded-full border border-slate-700 bg-slate-900/70 p-1',
         className
       )}
       {...props}
@@ -47,8 +47,8 @@ export function TabsTrigger({ value, className, ...props }) {
       type="button"
       onClick={() => context?.setValue(value)}
       className={cn(
-        'rounded-md px-3 py-1.5 text-sm font-medium text-gray-300 transition-colors',
-        isActive ? 'bg-gray-900 text-white' : 'hover:text-white',
+        'rounded-full px-4 py-1.5 text-sm font-medium text-slate-300 transition-colors',
+        isActive ? 'bg-red-600 text-white shadow shadow-red-500/30' : 'hover:text-white',
         className
       )}
       {...props}

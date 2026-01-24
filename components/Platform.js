@@ -34,8 +34,8 @@ const platforms = [
 
 export default function Platform() {
   return (
-    <section id="platform" className="py-20 md:py-32 bg-gray-900 border-t border-gray-800">
-      <div className="container mx-auto px-6">
+    <section id="platform" className="section-shell border-t border-slate-800/80">
+      <div className="section-container">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -43,11 +43,11 @@ export default function Platform() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white">The SecPro Platform</h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
+          <h2 className="section-title">The SecPro Platform</h2>
+          <p className="section-subtitle max-w-2xl mx-auto">
             Four integrated solutions working together to provide comprehensive security coverage for your organization.
           </p>
-          <div className="mt-6 w-24 h-1 bg-red-500 mx-auto"></div>
+          <div className="accent-line mx-auto"></div>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8">
@@ -58,23 +58,23 @@ export default function Platform() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gray-800/50 p-8 rounded-lg border border-gray-700/50 hover:border-red-500/50 transition-all duration-300 cursor-pointer"
+              className="glass-card p-8 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:border-red-500/60"
               onClick={() => platform.link && (window.location.href = createPageUrl(platform.link))}
             >
               <div className="flex items-start gap-4 mb-4">
-                <div className="bg-red-600/10 p-3 rounded-lg">
+                <div className="bg-red-600/15 p-3 rounded-xl">
                   <platform.icon className="h-8 w-8 text-red-500" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-white mb-2">{platform.title}</h3>
-                  <p className="text-gray-400 mb-4">{platform.description}</p>
+                  <h3 className="text-2xl font-semibold text-white mb-2">{platform.title}</h3>
+                  <p className="text-slate-300 mb-4">{platform.description}</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 {platform.features.map((feature, idx) => (
                   <div key={idx} className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 bg-red-500 rounded-full"></div>
-                    <span className="text-sm text-gray-300">{feature}</span>
+                    <span className="text-sm text-slate-200">{feature}</span>
                   </div>
                 ))}
               </div>

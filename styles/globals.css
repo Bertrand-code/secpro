@@ -7,7 +7,7 @@ body {
   padding: 0;
   margin: 0;
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: #0f172a;
+  background-color: #0b1220;
   color: #e2e8f0;
 }
 
@@ -18,4 +18,47 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight text-white;
+  }
+
+  p {
+    @apply text-slate-300;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply relative py-20 md:py-28;
+  }
+
+  .section-container {
+    @apply container mx-auto px-6 max-w-6xl;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-semibold text-white;
+  }
+
+  .section-subtitle {
+    @apply mt-4 text-lg text-slate-400;
+  }
+
+  .accent-line {
+    @apply mt-6 h-1 w-24 rounded-full bg-red-500;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-slate-800/80 bg-slate-900/60 shadow-xl shadow-slate-950/40 backdrop-blur;
+  }
 }

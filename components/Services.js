@@ -43,8 +43,8 @@ const cardVariants = {
 
 export default function Services() {
   return (
-    <section id="services" className="py-20 md:py-32 bg-gray-900 border-t border-gray-800">
-      <div className="container mx-auto px-6">
+    <section id="services" className="section-shell border-t border-slate-800/80">
+      <div className="section-container">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -52,9 +52,11 @@ export default function Services() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white">Core Security Services</h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">Comprehensive security solutions powered by AI and delivered by expert security professionals.</p>
-           <div className="mt-6 w-24 h-1 bg-red-500 mx-auto"></div>
+          <h2 className="section-title">Core Security Services</h2>
+          <p className="section-subtitle max-w-2xl mx-auto">
+            Comprehensive security solutions powered by AI and delivered by expert security professionals.
+          </p>
+          <div className="accent-line mx-auto"></div>
         </motion.div>
         
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -65,13 +67,13 @@ export default function Services() {
               initial="offscreen"
               whileInView="onscreen"
               viewport={{ once: true, amount: 0.5 }}
-              className="bg-gray-800/50 p-8 rounded-lg border border-gray-700/50 hover:border-red-500/50 transition-all duration-300 group"
+              className="glass-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-red-500/60 group"
             >
               <div className="mb-6">
                 <item.icon className="h-10 w-10 text-red-500" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
-              <p className="text-gray-400 leading-relaxed">{item.description}</p>
+              <h3 className="text-xl font-semibold text-white mb-3">{item.title}</h3>
+              <p className="text-slate-300 leading-relaxed">{item.description}</p>
             </motion.div>
           ))}
         </div>

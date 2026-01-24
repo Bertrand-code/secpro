@@ -8,7 +8,7 @@ const NavItem = ({ children, href, onClick }) => (
   <a
     href={href}
     onClick={onClick}
-    className="text-gray-400 hover:text-red-500 transition-colors duration-300 text-sm font-medium"
+    className="text-sm font-medium text-slate-300 transition-colors duration-300 hover:text-white"
   >
     {children}
   </a>
@@ -58,14 +58,16 @@ export default function Header() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-gray-900/80 backdrop-blur-lg border-b border-gray-800' : 'bg-transparent'
+          scrolled
+            ? 'bg-slate-950/90 backdrop-blur-lg border-b border-slate-800 shadow-lg shadow-black/20'
+            : 'bg-slate-950/40 backdrop-blur'
         }`}
       >
         <div className="container mx-auto px-6 py-4">
           <div className="flex justify-between items-center">
             <a href={createPageUrl('Home')} className="flex items-center gap-2">
               <Logo className="h-8 w-auto" />
-              <span className="text-xl font-bold text-white tracking-wider">SecPro</span>
+              <span className="text-xl font-semibold tracking-wide text-white">SecPro</span>
             </a>
             <nav className="hidden md:flex items-center gap-8">
               {navLinks.map(link => <NavItem key={link.name} href={link.href} onClick={(e) => {
@@ -84,13 +86,16 @@ export default function Header() {
                     window.location.href = '/#trial';
                   }
                 }}
-                className="bg-red-600 text-white px-5 py-2 rounded-md text-sm font-semibold hover:bg-red-700 transition-colors duration-300"
+                className="inline-flex items-center rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-red-500/20 transition-colors duration-300 hover:bg-red-500"
               >
                 Start Free Trial
               </a>
             </div>
             <div className="md:hidden">
-              <button onClick={() => setIsOpen(!isOpen)} className="text-white">
+              <button
+                onClick={() => setIsOpen(!isOpen)}
+                className="rounded-full border border-slate-700 bg-slate-900/60 p-2 text-white"
+              >
                 {isOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
             </div>
@@ -104,7 +109,7 @@ export default function Header() {
             initial="closed"
             animate="open"
             exit="closed"
-            className="fixed top-16 left-0 right-0 bg-gray-900/95 backdrop-blur-lg z-40 p-6 md:hidden"
+            className="fixed top-16 left-0 right-0 bg-slate-950/95 backdrop-blur-lg z-40 p-6 md:hidden"
           >
             <nav className="flex flex-col gap-6 items-center">
               {navLinks.map(link => <NavItem key={link.name} href={link.href} onClick={(e) => {

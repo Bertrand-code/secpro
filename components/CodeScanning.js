@@ -13,19 +13,19 @@ export default function CodeScanning() {
   ];
 
   return (
-    <section id="codescanning" className="py-20 md:py-32 bg-gray-900 border-t border-gray-800">
-      <div className="container mx-auto px-6">
+    <section id="codescanning" className="section-shell border-t border-slate-800/80">
+      <div className="section-container">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white">AI-Powered Code Security Scanning</h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-3xl mx-auto">
+          <h2 className="section-title">AI-Powered Code Security Scanning</h2>
+          <p className="section-subtitle max-w-3xl mx-auto">
             Upload your code or integrate with your Git repository. Our AI scans for vulnerabilities, ranks them by severity, and provides actionable resolution suggestions.
           </p>
-          <div className="mt-6 w-24 h-1 bg-red-500 mx-auto"></div>
+          <div className="accent-line mx-auto"></div>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -35,17 +35,17 @@ export default function CodeScanning() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="bg-gray-800/50 p-8 rounded-lg border border-gray-700">
-              <h3 className="text-2xl font-bold text-white mb-6">Upload & Scan</h3>
+            <div className="glass-card p-8">
+              <h3 className="text-2xl font-semibold text-white mb-6">Upload & Scan</h3>
               
               <div className="space-y-6">
                 <div 
                   onClick={() => window.location.href = createPageUrl('CodeScanner')}
-                  className="border-2 border-dashed border-gray-600 rounded-lg p-8 text-center hover:border-red-500 transition-colors cursor-pointer"
+                  className="border-2 border-dashed border-slate-600 rounded-xl p-8 text-center hover:border-red-500 transition-colors cursor-pointer bg-slate-950/40"
                 >
                   <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-300 mb-2">Drop your code files here</p>
-                  <p className="text-sm text-gray-500">or click to start scanning</p>
+                  <p className="text-slate-200 mb-2">Drop your code files here</p>
+                  <p className="text-sm text-slate-500">or click to start scanning</p>
                 </div>
 
                 <div className="flex items-center gap-4">
@@ -54,20 +54,17 @@ export default function CodeScanning() {
                   <div className="flex-1 h-px bg-gray-700"></div>
                 </div>
 
-                <Button 
-                  onClick={() => window.location.href = createPageUrl('CodeScanner')}
-                  className="w-full bg-gray-700 hover:bg-gray-600 text-white"
-                >
+                <Button onClick={() => window.location.href = createPageUrl('CodeScanner')} className="w-full">
                   <GitBranch className="mr-2 h-4 w-4" />
                   Connect Git Repository
                 </Button>
               </div>
 
-              <div className="mt-8 p-4 bg-gray-900/50 rounded-lg">
-                <p className="text-sm text-gray-400 mb-2">Supported Languages:</p>
+              <div className="mt-8 p-4 bg-slate-950/40 rounded-xl border border-slate-800/60">
+                <p className="text-sm text-slate-400 mb-2">Supported Languages:</p>
                 <div className="flex flex-wrap gap-2">
                   {['JavaScript', 'Python', 'Java', 'C#', 'PHP', 'Ruby', 'Go'].map(lang => (
-                    <span key={lang} className="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full">
+                    <span key={lang} className="px-3 py-1 bg-slate-900 text-slate-200 text-xs rounded-full border border-slate-800">
                       {lang}
                     </span>
                   ))}
@@ -82,17 +79,17 @@ export default function CodeScanning() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="text-2xl font-bold text-white mb-6">Scan Results Overview</h3>
+            <h3 className="text-2xl font-semibold text-white mb-6">Scan Results Overview</h3>
             
             <div className="space-y-4">
               {severityExamples.map((item, index) => (
-                <div key={index} className={`${item.bg} p-6 rounded-lg border border-gray-700`}>
+                <div key={index} className={`${item.bg} p-6 rounded-2xl border border-slate-800/70`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <item.icon className={`h-6 w-6 ${item.color}`} />
                       <div>
                         <h4 className={`font-bold ${item.color}`}>{item.level} Severity</h4>
-                        <p className="text-sm text-gray-400">Issues identified</p>
+                        <p className="text-sm text-slate-400">Issues identified</p>
                       </div>
                     </div>
                     <span className={`text-3xl font-bold ${item.color}`}>{item.count}</span>
@@ -101,9 +98,9 @@ export default function CodeScanning() {
               ))}
             </div>
 
-            <div className="mt-8 p-6 bg-gray-800/50 rounded-lg border border-gray-700">
+            <div className="mt-8 p-6 bg-slate-900/60 rounded-2xl border border-slate-800/70">
               <h4 className="font-bold text-white mb-3">What You Get:</h4>
-              <ul className="space-y-2 text-gray-300">
+              <ul className="space-y-2 text-slate-200">
                 <li className="flex items-start gap-2">
                   <CheckCircle className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
                   <span>Detailed vulnerability descriptions</span>

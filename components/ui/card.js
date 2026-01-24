@@ -4,7 +4,10 @@ import { cn } from '@/utils';
 export function Card({ className, ...props }) {
   return (
     <div
-      className={cn('rounded-lg border border-gray-700 bg-gray-900/40', className)}
+      className={cn(
+        'rounded-2xl border border-slate-800/80 bg-slate-900/60 shadow-xl shadow-slate-950/40 backdrop-blur',
+        className
+      )}
       {...props}
     />
   );
@@ -12,7 +15,13 @@ export function Card({ className, ...props }) {
 
 export function CardHeader({ className, ...props }) {
   return (
-    <div className={cn('flex flex-col space-y-1.5 p-6', className)} {...props} />
+    <div
+      className={cn(
+        'flex flex-col space-y-1.5 border-b border-slate-800/70 bg-slate-900/40 p-6',
+        className
+      )}
+      {...props}
+    />
   );
 }
 

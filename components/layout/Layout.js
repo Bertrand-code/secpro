@@ -9,7 +9,11 @@ export default function Layout({ children }) {
   const isHome = pathname === '/';
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
+    <div className="min-h-screen bg-slate-950 text-white antialiased">
+      <div className="pointer-events-none fixed inset-0 -z-10">
+        <div className="absolute -top-40 left-1/2 h-80 w-[720px] -translate-x-1/2 rounded-full bg-red-500/10 blur-[180px]" />
+        <div className="absolute top-40 right-0 h-72 w-72 rounded-full bg-blue-500/10 blur-[140px]" />
+      </div>
       <Header />
       <main className={isHome ? '' : 'pt-24'}>
         {children}

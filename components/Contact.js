@@ -59,8 +59,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-gray-900 border-t border-gray-800">
-      <div className="container mx-auto px-6">
+    <section id="contact" className="section-shell border-t border-slate-800/80">
+      <div className="section-container">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -68,9 +68,11 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white">Get in Touch</h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">Ready to secure your enterprise? Contact our team for a personalized consultation and demo.</p>
-          <div className="mt-6 w-24 h-1 bg-red-500 mx-auto"></div>
+          <h2 className="section-title">Get in Touch</h2>
+          <p className="section-subtitle max-w-2xl mx-auto">
+            Ready to secure your enterprise? Contact our team for a personalized consultation and demo.
+          </p>
+          <div className="accent-line mx-auto"></div>
         </motion.div>
         
         <div className="max-w-3xl mx-auto">
@@ -79,7 +81,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8 }}
-            className="bg-gray-800/50 p-8 rounded-lg border border-gray-700/50"
+            className="glass-card p-8"
           >
             {status === 'success' ? (
                 <Alert variant="default" className="bg-green-500/10 border-green-500/30 text-green-300">

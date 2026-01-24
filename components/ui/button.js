@@ -2,9 +2,9 @@ import React from 'react';
 import { cn } from '@/utils';
 
 const variantStyles = {
-  default: 'bg-gray-800 text-white hover:bg-gray-700',
-  outline: 'border border-gray-600 text-gray-200 hover:bg-gray-800',
-  ghost: 'bg-transparent text-gray-300 hover:bg-gray-800/60'
+  default: 'bg-red-600 text-white hover:bg-red-500 shadow-lg shadow-red-500/20',
+  outline: 'border border-slate-600 text-slate-200 hover:border-red-500 hover:text-white',
+  ghost: 'bg-transparent text-slate-300 hover:bg-slate-800/60'
 };
 
 const sizeStyles = {
@@ -19,7 +19,7 @@ export const Button = React.forwardRef(
     <button
       ref={ref}
       className={cn(
-        'inline-flex items-center justify-center rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 disabled:opacity-60 disabled:pointer-events-none',
+        'inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 disabled:pointer-events-none disabled:opacity-60',
         variantStyles[variant] || variantStyles.default,
         sizeStyles[size] || sizeStyles.default,
         className

@@ -55,16 +55,16 @@ export default function TrialRequest() {
   };
 
   return (
-    <section id="trial" className="py-20 md:py-32 bg-gray-900 border-t border-gray-800">
-      <div className="container mx-auto px-6 max-w-4xl">
+    <section id="trial" className="section-shell border-t border-slate-800/80">
+      <div className="section-container max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Start Your Free Trial</h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+          <h2 className="section-title mb-4">Start Your Free Trial</h2>
+          <p className="section-subtitle max-w-2xl mx-auto">
             Experience the full power of SecPro. No credit card required. Get instant access to all platform features.
           </p>
         </motion.div>
@@ -73,7 +73,7 @@ export default function TrialRequest() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gray-800/50 p-8 rounded-xl border border-gray-700"
+          className="glass-card p-8"
         >
           {status === 'success' ? (
             <div className="text-center py-12">

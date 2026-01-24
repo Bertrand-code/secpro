@@ -27,19 +27,19 @@ const grcServices = [
 
 export default function GRC() {
   return (
-    <section id="grc" className="py-20 md:py-32 bg-gray-800/30 border-t border-gray-800">
-      <div className="container mx-auto px-6">
+    <section id="grc" className="section-shell border-t border-slate-800/80">
+      <div className="section-container">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white">GRC & Compliance Services</h2>
-          <p className="mt-4 text-lg text-gray-400 max-w-3xl mx-auto">
+          <h2 className="section-title">GRC & Compliance Services</h2>
+          <p className="section-subtitle max-w-3xl mx-auto">
             Bridge the gap between technical security findings and business decisions. We quantify risks, ensure compliance, and deliver insights that matter to leadership.
           </p>
-          <div className="mt-6 w-24 h-1 bg-red-500 mx-auto"></div>
+          <div className="accent-line mx-auto"></div>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
@@ -50,13 +50,13 @@ export default function GRC() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-gray-900/50 p-6 rounded-lg border border-gray-700 hover:border-red-500/50 transition-all"
+              className="glass-card p-6 transition-all hover:-translate-y-1 hover:border-red-500/60"
             >
               <div className="bg-red-600/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
                 <service.icon className="h-6 w-6 text-red-500" />
               </div>
               <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
-              <p className="text-gray-400 text-sm">{service.description}</p>
+              <p className="text-slate-300 text-sm">{service.description}</p>
             </motion.div>
           ))}
         </div>
@@ -65,7 +65,7 @@ export default function GRC() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-r from-red-900/20 to-gray-900/50 p-8 md:p-12 rounded-lg border border-red-900/30"
+          className="bg-gradient-to-r from-red-900/20 to-slate-900/60 p-8 md:p-12 rounded-2xl border border-red-900/30 shadow-xl shadow-slate-950/40"
         >
           <div className="max-w-3xl mx-auto text-center">
             <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
