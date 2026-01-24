@@ -90,7 +90,7 @@ p {
 .page-shell {
   min-height: 100vh;
   padding: 3.5rem 0;
-  background: transparent;
+  background: radial-gradient(circle at top, rgba(30, 41, 59, 0.45), rgba(11, 18, 32, 0.95) 55%);
 }
 
 @media (min-width: 768px) {

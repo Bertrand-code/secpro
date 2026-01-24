@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { Search, Zap, Shield, AlertTriangle, TrendingUp, Globe, Database, Loader2 } from 'lucide-react';
+import { Search, Zap, Shield, AlertTriangle, TrendingUp, Globe, Database, Loader2, Target } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function ThreatIntelligence() {
