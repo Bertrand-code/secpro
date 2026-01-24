@@ -1,4 +1,5 @@
 import React from 'react';
+import { secproClient } from '@/lib/secproClient';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Shield, Lock, Users, Key, AlertTriangle, CheckCircle, FileText } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -76,7 +77,7 @@ export default function SecurityDocumentation() {
 useEffect(() => {
   const checkAuth = async () => {
     try {
-      const currentUser = await base44.auth.me();
+      const currentUser = await secproClient.auth.me();
       if (currentUser.role !== 'admin') {
         window.location.href = '/'; // Redirect non-admins
       }
@@ -139,7 +140,7 @@ useEffect(() => {
                 </p>
                 <pre className="bg-gray-900 p-3 rounded text-sm text-gray-300 overflow-x-auto">
 {`// Check user access before scanning
-const trials = await base44.entities.TrialRequest.filter({ 
+const trials = await secproClient.entities.TrialRequest.filter({ 
   email: user.email,
   status: 'trial_active'
 });

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
+import { secproClient } from '@/lib/secproClient';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -28,7 +28,7 @@ export default function AdminNotepad() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const currentUser = await base44.auth.me();
+        const currentUser = await secproClient.auth.me();
         if (currentUser.role !== 'admin') {
           window.location.href = createPageUrl('Home');
         }
@@ -42,12 +42,12 @@ export default function AdminNotepad() {
 
   const { data: notes = [] } = useQuery({
     queryKey: ['adminNotes'],
-    queryFn: () => base44.entities.AdminNote.list('-created_date'),
+    queryFn: () => secproClient.entities.AdminNote.list('-created_date'),
     enabled: !!user,
   });
 
   const createNoteMutation = useMutation({
-    mutationFn: (data) => base44.entities.AdminNote.create(data),
+    mutationFn: (data) => secproClient.entities.AdminNote.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminNotes'] });
       resetForm();
@@ -55,7 +55,7 @@ export default function AdminNotepad() {
   });
 
   const updateNoteMutation = useMutation({
-    mutationFn: ({ id, data }) => base44.entities.AdminNote.update(id, data),
+    mutationFn: ({ id, data }) => secproClient.entities.AdminNote.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminNotes'] });
       resetForm();
@@ -63,7 +63,7 @@ export default function AdminNotepad() {
   });
 
   const deleteNoteMutation = useMutation({
-    mutationFn: (id) => base44.entities.AdminNote.delete(id),
+    mutationFn: (id) => secproClient.entities.AdminNote.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminNotes'] });
     },

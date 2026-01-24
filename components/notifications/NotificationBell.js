@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
+import { secproClient } from '@/lib/secproClient';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Bell, X, CheckCircle, AlertTriangle, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,7 @@ export default function NotificationBell() {
   useEffect(() => {
     const getUser = async () => {
       try {
-        const currentUser = await base44.auth.me();
+        const currentUser = await secproClient.auth.me();
         setUser(currentUser);
       } catch (err) {
         console.error('Failed to get user:', err);
@@ -26,21 +26,21 @@ export default function NotificationBell() {
 
   const { data: notifications = [] } = useQuery({
     queryKey: ['notifications', user?.email],
-    queryFn: () => base44.entities.Notification.filter({ userEmail: user.email }, '-created_date', 50),
+    queryFn: () => secproClient.entities.Notification.filter({ userEmail: user.email }, '-created_date', 50),
     enabled: !!user,
     refetchInterval: 10000, // Poll every 10 seconds for real-time feel
   });
 
   const markAsReadMutation = useMutation({
     mutationFn: (notificationId) => 
-      base44.entities.Notification.update(notificationId, { isRead: true }),
+      secproClient.entities.Notification.update(notificationId, { isRead: true }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
     },
   });
 
   const deleteNotificationMutation = useMutation({
-    mutationFn: (notificationId) => base44.entities.Notification.delete(notificationId),
+    mutationFn: (notificationId) => secproClient.entities.Notification.delete(notificationId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notifications'] });
     },

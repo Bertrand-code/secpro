@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { base44 } from '@/api/base44Client';
+import { secproClient } from '@/lib/secproClient';
 import { CheckCircle, Loader2 } from 'lucide-react';
 
 export default function TrialRequest() {
@@ -38,7 +38,7 @@ export default function TrialRequest() {
     setStatus('loading');
 
     try {
-      await base44.entities.TrialRequest.create(formData);
+      await secproClient.entities.TrialRequest.create(formData);
       setStatus('success');
       setFormData({
         fullName: '',

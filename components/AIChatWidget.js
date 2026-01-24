@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Send, Loader2, Bot, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { base44 } from '@/api/base44Client';
+import { secproClient } from '@/lib/secproClient';
 
 const SYSTEM_CONTEXT = `You are SecBot, the AI security consultant for SecPro, an enterprise security platform based in Seattle, WA.
 
@@ -45,7 +45,7 @@ export default function AIChatWidget() {
     const conversationHistory = messages.map(m => `${m.role === 'user' ? 'User' : 'SecBot'}: ${m.content}`).join('\n');
     
     try {
-      const response = await base44.integrations.Core.InvokeLLM({
+      const response = await secproClient.integrations.Core.InvokeLLM({
         prompt: `${SYSTEM_CONTEXT}\n\nConversation so far:\n${conversationHistory}\n\nUser: ${userMessage}\n\nSecBot:`,
       });
 
