@@ -69,6 +69,19 @@ export default function TrialRequest() {
           </p>
         </motion.div>
 
+        <div className="mb-10 grid gap-4 md:grid-cols-3">
+          {[
+            { title: 'No credit card', description: 'Get full access without payment info.' },
+            { title: '48-hour onboarding', description: 'Launch scans in under two days.' },
+            { title: 'Dedicated security lead', description: 'Expert guidance for your first scans.' }
+          ].map((benefit) => (
+            <div key={benefit.title} className="glass-card p-5">
+              <p className="text-sm font-semibold text-white">{benefit.title}</p>
+              <p className="mt-2 text-sm text-slate-400">{benefit.description}</p>
+            </div>
+          ))}
+        </div>
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

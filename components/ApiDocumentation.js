@@ -52,6 +52,20 @@ export default function ApiDocumentation() {
                 ))}
               </div>
             </div>
+
+            <div className="glass-card mt-6 p-5">
+              <p className="text-sm font-semibold text-white">SDKs & CLI</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {['JavaScript', 'Python', 'Go', 'Java', 'Terraform'].map((sdk) => (
+                  <span
+                    key={sdk}
+                    className="rounded-full border border-slate-800/70 bg-slate-900/60 px-3 py-1 text-xs text-slate-300"
+                  >
+                    {sdk}
+                  </span>
+                ))}
+              </div>
+            </div>
           </motion.div>
 
           <motion.div

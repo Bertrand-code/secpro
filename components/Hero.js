@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 export default function Hero() {
+  const trustMarks = ['Northwind', 'Orion Labs', 'BluePeak', 'Atlas Health', 'Vantage'];
+
   return (
     <section className="relative overflow-hidden bg-[#05070d]">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#0b1c31,transparent_60%)]"></div>
@@ -44,13 +46,24 @@ export default function Hero() {
                 Explore the platform
               </a>
             </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-xs uppercase tracking-[0.2em] text-slate-500 lg:justify-start">
+              <span className="text-slate-400">Trusted by</span>
+              {trustMarks.map((brand) => (
+                <span
+                  key={brand}
+                  className="rounded-full border border-slate-800/70 bg-slate-900/60 px-3 py-1 text-[0.6rem] font-semibold text-slate-300"
+                >
+                  {brand}
+                </span>
+              ))}
+            </div>
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {[
                 { label: 'Threats blocked', value: '99.9%' },
                 { label: 'MTTR reduction', value: '62%' },
                 { label: 'Compliance coverage', value: '100%' }
               ].map((item) => (
-                <div key={item.label} className="glass-card px-4 py-3 text-center">
+                <div key={item.label} className="glass-card px-4 py-3 text-center shadow-lg shadow-cyan-500/10">
                   <p className="text-2xl font-semibold text-white">{item.value}</p>
                   <p className="text-xs uppercase tracking-[0.2em] text-slate-400">{item.label}</p>
                 </div>
@@ -60,6 +73,10 @@ export default function Hero() {
 
           <div className="relative">
             <div className="absolute -left-6 top-6 h-full w-full rounded-[32px] bg-gradient-to-br from-cyan-500/20 via-transparent to-indigo-500/15 blur-2xl"></div>
+            <div className="absolute -right-4 top-6 hidden items-center gap-3 rounded-2xl border border-cyan-500/20 bg-slate-950/70 px-4 py-3 text-xs text-slate-200 shadow-lg shadow-cyan-500/10 backdrop-blur md:flex">
+              <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span>24/7 SOC coverage</span>
+            </div>
             <div className="relative overflow-hidden rounded-[32px] border border-slate-800/70 shadow-2xl shadow-black/50">
               <img
                 src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80"

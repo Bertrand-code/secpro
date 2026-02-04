@@ -36,6 +36,21 @@ const platforms = [
   },
 ];
 
+const platformHighlights = [
+  {
+    title: 'Unified command center',
+    description: 'Centralize security telemetry across cloud, apps, and endpoints.'
+  },
+  {
+    title: 'Real-time posture scoring',
+    description: 'Live risk scoring with automated prioritization and alerts.'
+  },
+  {
+    title: 'AI-guided remediation',
+    description: 'Actionable fixes mapped to your engineering workflows.'
+  }
+];
+
 export default function Platform() {
   return (
     <section id="platform" className="section-shell border-t border-slate-800/80">
@@ -54,6 +69,15 @@ export default function Platform() {
           <div className="accent-line mx-auto"></div>
         </motion.div>
 
+        <div className="grid gap-4 md:grid-cols-3 mb-12">
+          {platformHighlights.map((item) => (
+            <div key={item.title} className="glass-card p-5">
+              <p className="text-sm font-semibold text-white">{item.title}</p>
+              <p className="mt-2 text-sm text-slate-400">{item.description}</p>
+            </div>
+          ))}
+        </div>
+
         <div className="grid md:grid-cols-2 gap-8">
           {platforms.map((platform, index) => (
             <motion.div
@@ -62,7 +86,7 @@ export default function Platform() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="glass-card p-8 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:border-cyan-400/60"
+              className="glass-card p-8 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:border-cyan-400/70 hover:shadow-xl hover:shadow-cyan-500/10"
               onClick={() => platform.link && (window.location.href = createPageUrl(platform.link))}
             >
               <div className="mb-6 overflow-hidden rounded-2xl border border-slate-800/70">

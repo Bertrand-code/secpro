@@ -24,6 +24,7 @@ const grcServices = [
     description: 'Quantified security findings translated into business risk language that executives and board members understand.',
   },
 ];
+const complianceFrameworks = ['SOC 2', 'ISO 27001', 'PCI DSS', 'HIPAA', 'GDPR', 'NIST'];
 
 export default function GRC() {
   return (
@@ -41,6 +42,17 @@ export default function GRC() {
           </p>
           <div className="accent-line mx-auto"></div>
         </motion.div>
+
+        <div className="mb-12 flex flex-wrap justify-center gap-3">
+          {complianceFrameworks.map((framework) => (
+            <span
+              key={framework}
+              className="rounded-full border border-slate-800/70 bg-slate-900/60 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300"
+            >
+              {framework}
+            </span>
+          ))}
+        </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           {grcServices.map((service, index) => (

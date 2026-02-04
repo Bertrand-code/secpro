@@ -47,6 +47,16 @@ export default function Footer() {
               <li><a href="#services" className="text-slate-400 hover:text-white transition-colors cursor-pointer">Offensive Security</a></li>
               <li><a href="#services" className="text-slate-400 hover:text-white transition-colors cursor-pointer">Defensive Security</a></li>
             </ul>
+            <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-400">
+              {['SOC 2', 'ISO 27001', 'PCI DSS'].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-slate-800/70 bg-slate-900/60 px-3 py-1"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>

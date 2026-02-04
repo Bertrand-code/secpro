@@ -74,8 +74,20 @@ export default function Contact() {
           </p>
           <div className="accent-line mx-auto"></div>
         </motion.div>
-        
+
         <div className="max-w-3xl mx-auto">
+          <div className="mb-8 grid gap-4 md:grid-cols-3">
+            {[
+              { title: 'Response time', description: '< 2 hours during business days' },
+              { title: 'Security experts', description: 'Talk directly with senior analysts' },
+              { title: 'Custom demo', description: 'Tailored walkthrough for your stack' }
+            ].map((item) => (
+              <div key={item.title} className="glass-card p-4 text-center">
+                <p className="text-sm font-semibold text-white">{item.title}</p>
+                <p className="mt-2 text-xs text-slate-400">{item.description}</p>
+              </div>
+            ))}
+          </div>
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}

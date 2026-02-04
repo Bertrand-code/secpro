@@ -11,6 +11,11 @@ export default function CodeScanning() {
     { level: 'Medium', color: 'text-yellow-500', bg: 'bg-yellow-500/10', count: '0', icon: Clock },
     { level: 'Low', color: 'text-blue-500', bg: 'bg-blue-500/10', count: '0', icon: CheckCircle },
   ];
+  const scanSteps = [
+    { title: 'Connect', description: 'Repo, upload, or CI pipeline.' },
+    { title: 'Analyze', description: 'AI flags root causes fast.' },
+    { title: 'Resolve', description: 'Get fixes mapped to owners.' }
+  ];
 
   return (
     <section id="codescanning" className="section-shell border-t border-slate-800/80">
@@ -35,15 +40,23 @@ export default function CodeScanning() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
+            <div className="mb-6 grid gap-3 sm:grid-cols-3">
+              {scanSteps.map((step) => (
+                <div key={step.title} className="glass-card p-4 text-center">
+                  <p className="text-sm font-semibold text-white">{step.title}</p>
+                  <p className="mt-2 text-xs text-slate-400">{step.description}</p>
+                </div>
+              ))}
+            </div>
             <div className="glass-card p-8">
               <h3 className="text-2xl font-semibold text-white mb-6">Upload & Scan</h3>
               
               <div className="space-y-6">
                 <div 
                   onClick={() => window.location.href = createPageUrl('CodeScanner')}
-                  className="border-2 border-dashed border-slate-600 rounded-xl p-8 text-center hover:border-cyan-400 transition-colors cursor-pointer bg-slate-950/40"
+                  className="group border-2 border-dashed border-slate-600 rounded-xl p-8 text-center transition-colors cursor-pointer bg-slate-950/40 hover:border-cyan-400"
                 >
-                  <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                  <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4 group-hover:text-cyan-300 transition-colors" />
                   <p className="text-slate-200 mb-2">Drop your code files here</p>
                   <p className="text-sm text-slate-500">or click to start scanning</p>
                 </div>
@@ -83,7 +96,7 @@ export default function CodeScanning() {
             
             <div className="space-y-4">
               {severityExamples.map((item, index) => (
-                <div key={index} className={`${item.bg} p-6 rounded-2xl border border-slate-800/70`}>
+                <div key={index} className={`${item.bg} p-6 rounded-2xl border border-slate-800/70 shadow-lg shadow-slate-950/40`}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <item.icon className={`h-6 w-6 ${item.color}`} />
